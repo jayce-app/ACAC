@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { company } from "../data/content";
-import { defaultDescription, seoForPath, siteUrl } from "../data/site";
+import { defaultDescription, isHiddenPath, seoForPath, siteUrl } from "../data/site";
 import { buildLocalBusinessJsonLd, buildWebsiteJsonLd } from "../data/structuredData";
 
 function upsertMeta(attr: "name" | "property", key: string, content: string) {
@@ -47,11 +47,23 @@ export function SeoHead() {
   }, []);
 
   useEffect(() => {
-    if (pathname.startsWith("/employee")) {
-      document.title = `Employee console | ${company.name}`;
-      upsertMeta("name", "description", "Private employee console for TX Ropers Construction.");
+    if (pathname === "/review" || pathname === "/review/") {
+      document.title = `How did we do? | ${company.name}`;
+      upsertMeta(
+        "name",
+        "description",
+        "Private customer review form for TX Ropers Construction.",
+      );
       upsertMeta("name", "robots", "noindex, nofollow");
-      upsertLink("canonical", `${siteUrl}/employee`);
+      upsertLink("canonical", `${siteUrl}/review`);
+      return;
+    }
+
+    if (isHiddenPath(pathname)) {
+      document.title = `${company.name}`;
+      upsertMeta("name", "description", "Private page for TX Ropers Construction.");
+      upsertMeta("name", "robots", "noindex, nofollow");
+      upsertLink("canonical", `${siteUrl}${pathname}`);
       return;
     }
 

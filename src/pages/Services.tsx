@@ -12,8 +12,9 @@ export function Services() {
           <p className="eyebrow">What we build</p>
           <h1>Services</h1>
           <p>
-            Custom residential and commercial construction across Southeast Texas — led by our
-            in-house crew, with the trades network to cover full-scope general construction.
+            Custom residential and commercial construction across Southeast Texas — metal buildings,
+            barndominiums, steel, and dirt work led by our in-house crew, with the trades network to
+            cover full-scope general construction.
           </p>
         </div>
       </header>
@@ -73,7 +74,7 @@ export function Services() {
           <p className="eyebrow">Next step</p>
           <h2 id="services-cta-title">Request a quote</h2>
           <p>
-            Share your name, address, phone, email, and a quick description of what you need built.
+            Share your name, town, phone, email, and a quick description of what you need built.
           </p>
           <Link to="/contact" className="btn btn--primary">
             Start a project

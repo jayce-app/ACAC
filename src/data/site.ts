@@ -19,7 +19,7 @@ export const pageSeo: PageSeo[] = [
     path: "/",
     title: "TX Ropers Construction | Metal Buildings & Site Work in Bellville, TX",
     description:
-      "Custom metal buildings, structural steel, dirt work, and turnkey construction across Southeast Texas. Based in Bellville — Turning Visions Into Reality.",
+      "Custom metal buildings, barndominiums, structural steel, dirt work, and turnkey construction across Southeast Texas. Based in Bellville — Turning Visions Into Reality.",
     priority: 1,
     changefreq: "weekly",
   },
@@ -27,7 +27,7 @@ export const pageSeo: PageSeo[] = [
     path: "/services",
     title: "Services | Metal Buildings, Steel & Dirt Work | TX Ropers Construction",
     description:
-      "General construction, metal buildings and structural steel, and dirt and site work for residential and commercial projects near Bellville, Texas.",
+      "General construction, metal buildings, barndominiums, structural steel, and dirt and site work for residential and commercial projects near Bellville, Texas.",
     priority: 0.9,
     changefreq: "weekly",
   },
@@ -63,6 +63,14 @@ export const pageSeo: PageSeo[] = [
     changefreq: "yearly",
   },
   {
+    path: "/privacy",
+    title: "Privacy | TX Ropers Construction",
+    description:
+      "How TX Ropers Construction handles quote requests and customer review forms submitted through this website.",
+    priority: 0.3,
+    changefreq: "yearly",
+  },
+  {
     path: "/southeast-texas-construction",
     title: "Southeast Texas Construction | Metal Buildings Near Bellville",
     description:
@@ -71,6 +79,13 @@ export const pageSeo: PageSeo[] = [
     changefreq: "weekly",
   },
 ];
+
+export const hiddenPaths = ["/employee", "/office/photos", "/review"];
+
+export function isHiddenPath(pathname: string): boolean {
+  const normalized = pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
+  return hiddenPaths.some((path) => normalized === path || normalized.startsWith(`${path}/`));
+}
 
 export function seoForPath(pathname: string): PageSeo {
   const normalized = pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;

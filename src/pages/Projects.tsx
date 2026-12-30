@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { mergeProjectMedia, type ProjectMedia } from "../data/projects";
+import { loadRemoteProjectPhotos, photoAlt, thumbForSrc } from "../lib/projectPhotos";
 import "./Projects.css";
+
+const BATCH_SIZE = 24;
 
 function isProjectMedia(value: unknown): value is ProjectMedia {
   if (!value || typeof value !== "object") return false;
   const item = value as ProjectMedia;
   return (
     typeof item.src === "string" &&
-    item.src.startsWith("/projects/") &&
+    (item.src.startsWith("/projects/") || item.src.startsWith("https://")) &&
     (item.type === "image" || item.type === "video")
   );
 }
@@ -39,27 +42,38 @@ export function Projects() {
   const [active, setActive] = useState<ProjectMedia | null>(null);
   const [dumped, setDumped] = useState<ProjectMedia[]>([]);
   const [hidden, setHidden] = useState<Set<string>>(() => new Set());
-  const [seed] = useState(() => Math.floor(Math.random() * 1_000_000_000));
+  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
+  const [seed] = useState(() =>
+    typeof window === "undefined" ? 1 : Math.floor(Math.random() * 1_000_000_000),
+  );
 
   useEffect(() => {
     let cancelled = false;
 
     async function loadManifest() {
+      const extras: ProjectMedia[] = [];
       try {
         const res = await fetch(`/projects/manifest.json?ts=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const data: unknown = await res.json();
-        const items = Array.isArray(data)
-          ? data
-          : data && typeof data === "object" && Array.isArray((data as { items?: unknown }).items)
-            ? (data as { items: unknown[] }).items
-            : [];
-        if (!cancelled) {
-          setDumped(items.filter(isProjectMedia));
+        if (res.ok) {
+          const data: unknown = await res.json();
+          const items = Array.isArray(data)
+            ? data
+            : data && typeof data === "object" && Array.isArray((data as { items?: unknown }).items)
+              ? (data as { items: unknown[] }).items
+              : [];
+          extras.push(...items.filter(isProjectMedia));
         }
       } catch {
         // Static hosting without a manifest is fine — curated list still shows.
       }
+
+      try {
+        extras.push(...(await loadRemoteProjectPhotos()));
+      } catch {
+        // Remote gallery is optional until photo storage is configured.
+      }
+
+      if (!cancelled) setDumped(extras);
     }
 
     void loadManifest();
@@ -108,12 +122,15 @@ export function Projects() {
         } as CSSProperties,
       };
     });
+    // srcKey changes when the photo list changes; itemsRef holds the latest list.
   }, [srcKey, seed]);
 
   const gallery = useMemo(
     () => scattered.filter((entry) => !hidden.has(entry.item.src)),
     [scattered, hidden],
   );
+  const visible = gallery.slice(0, visibleCount);
+  const remaining = Math.max(0, gallery.length - visible.length);
 
   function hideItem(src: string) {
     setHidden((prev) => {
@@ -141,26 +158,47 @@ export function Projects() {
           </h2>
 
           <ul className="projects-pile">
-            {gallery.map(({ item, style }) => (
+            {visible.map(({ item, style }) => (
               <li key={item.id || item.src} style={style}>
                 <button
                   type="button"
                   className="project-print"
                   onClick={() => setActive(item)}
-                  aria-label="View photo larger"
+                  aria-label={`View photo larger: ${photoAlt(item)}`}
                 >
                   <img
-                    src={item.src}
-                    alt=""
+                    src={thumbForSrc(item.src, item.thumb)}
+                    alt={photoAlt(item)}
                     loading="lazy"
-                    width={800}
-                    height={560}
-                    onError={() => hideItem(item.src)}
+                    width={480}
+                    height={360}
+                    onError={(event) => {
+                      if (event.currentTarget.src !== item.src) {
+                        event.currentTarget.src = item.src;
+                        return;
+                      }
+                      hideItem(item.src);
+                    }}
                   />
                 </button>
               </li>
             ))}
           </ul>
+
+          {remaining > 0 ? (
+            <div className="projects-more">
+              <button
+                type="button"
+                className="btn btn--dark"
+                onClick={() => setVisibleCount((count) => count + BATCH_SIZE)}
+              >
+                Load more photos
+              </button>
+              <p>
+                Showing {visible.length} of {gallery.length}
+              </p>
+            </div>
+          ) : null}
 
           <div className="projects-cta">
             <Link to="/contact" className="btn btn--primary">
@@ -175,7 +213,7 @@ export function Projects() {
           className="project-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label="Project photo"
+          aria-label={photoAlt(active)}
           onClick={() => setActive(null)}
           onKeyDown={(event) => {
             if (event.key === "Escape") setActive(null);
@@ -193,7 +231,7 @@ export function Projects() {
             className="project-lightbox__figure"
             onClick={(event) => event.stopPropagation()}
           >
-            <img src={active.src} alt="" />
+            <img src={active.src} alt={photoAlt(active)} />
           </figure>
         </div>
       ) : null}

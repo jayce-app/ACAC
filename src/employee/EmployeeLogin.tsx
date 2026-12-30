@@ -60,19 +60,9 @@ export function EmployeeLogin() {
       </form>
 
       {!usingCloud ? (
-        <div className="emp-demo">
-          <p>
-            <strong>Local demo mode</strong> — Supabase is not configured yet. Use:
-          </p>
-          <ul>
-            <li>
-              Admin: <code>admin@txropersconstruction.com</code> / <code>ropers2026</code>
-            </li>
-            <li>
-              Crew: <code>crew@txropersconstruction.com</code> / <code>crew2026</code>
-            </li>
-          </ul>
-        </div>
+        <p className="emp-demo">
+          The employee console is disabled on the public site until a real backend is connected.
+        </p>
       ) : null}
 
       <p className="emp-meta">

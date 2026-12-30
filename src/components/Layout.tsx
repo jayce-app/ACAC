@@ -33,14 +33,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 {link.label}
               </NavLink>
             ))}
-            <NavLink
-              to="/employee"
-              className={({ isActive }) =>
-                isActive ? "site-nav__login is-active" : "site-nav__login"
-              }
-            >
-              Login
-            </NavLink>
             <a href={company.phoneHref} className="site-nav__cta">
               Call now
             </a>
@@ -76,8 +68,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <NavLink to="/projects">Projects</NavLink>
             <NavLink to="/about">About</NavLink>
             <NavLink to="/contact">Contact</NavLink>
-            <NavLink to="/employee">Employee login</NavLink>
             <NavLink to="/southeast-texas-construction">Service area resources</NavLink>
+            <NavLink to="/privacy">Privacy</NavLink>
             <NavLink to="/copyright">Copyright</NavLink>
           </div>
         </div>
@@ -86,7 +78,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {" · "}
           <a href="/southeast-texas-construction">Southeast Texas construction resources</a>
           {" · "}
-          <a href="/southeast-texas-construction#media-converter-title">Photo dump</a>
+          <NavLink to="/privacy">Privacy</NavLink>
         </p>
       </footer>
     </>

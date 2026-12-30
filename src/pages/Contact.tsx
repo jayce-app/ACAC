@@ -1,13 +1,39 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { company } from "../data/content";
+import { sendQuoteRequest } from "../lib/quoteForm";
 import "./Contact.css";
 
 export function Contact() {
-  const [sent, setSent] = useState(false);
+  const startedAt = useRef(Date.now());
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSent(true);
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setStatus("sending");
+    setError("");
+
+    const result = await sendQuoteRequest({
+      name: String(data.get("name") ?? "").trim(),
+      town: String(data.get("town") ?? "").trim(),
+      phone: String(data.get("phone") ?? "").trim(),
+      email: String(data.get("email") ?? "").trim(),
+      details: String(data.get("details") ?? "").trim(),
+      honey: String(data.get("company_website") ?? ""),
+      startedAt: startedAt.current,
+    });
+
+    if (!result.ok) {
+      setStatus("error");
+      setError(result.message);
+      return;
+    }
+
+    setStatus("sent");
+    form.reset();
   }
 
   return (
@@ -17,7 +43,7 @@ export function Contact() {
           <p className="eyebrow">Request a quote</p>
           <h1>Contact</h1>
           <p>
-            Call the office or fill out the form with your name, address, phone, email, and a quick
+            Call the office or fill out the form with your name, town, phone, email, and a quick
             description of what you are inquiring about.
           </p>
         </div>
@@ -65,21 +91,27 @@ export function Contact() {
 
           <div className="contact-form-wrap">
             <h2>Quote request</h2>
-            {sent ? (
+            {status === "sent" ? (
               <p className="contact-success" role="status">
-                Thanks — your quote request is ready. For the fastest reply, call the office at{" "}
+                Thanks — your quote request was sent to the office. For the fastest reply, call{" "}
                 <a href={company.phoneHref}>{company.phone}</a> or email{" "}
                 <a href={company.emailHref}>{company.email}</a>.
               </p>
             ) : (
-              <form className="contact-form" onSubmit={handleSubmit}>
+              <form className="contact-form" onSubmit={(event) => void handleSubmit(event)}>
                 <label>
                   Name
                   <input name="name" type="text" autoComplete="name" required />
                 </label>
                 <label>
-                  Address
-                  <input name="address" type="text" autoComplete="street-address" required />
+                  Project town
+                  <input
+                    name="town"
+                    type="text"
+                    autoComplete="address-level2"
+                    required
+                    placeholder="Bellville, Brenham, Sealy…"
+                  />
                 </label>
                 <label>
                   Phone
@@ -98,8 +130,21 @@ export function Contact() {
                     placeholder="Quick description of the project..."
                   />
                 </label>
-                <button type="submit" className="btn btn--primary">
-                  Submit quote request
+                <label className="contact-honey" aria-hidden="true">
+                  Company website
+                  <input name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+                </label>
+                {status === "error" ? (
+                  <p className="contact-error" role="alert">
+                    {error}
+                  </p>
+                ) : null}
+                <p className="contact-privacy">
+                  We use these details only to reply about your project. See the{" "}
+                  <Link to="/privacy">privacy policy</Link>.
+                </p>
+                <button type="submit" className="btn btn--primary" disabled={status === "sending"}>
+                  {status === "sending" ? "Sending…" : "Submit quote request"}
                 </button>
               </form>
             )}

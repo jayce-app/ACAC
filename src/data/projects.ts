@@ -6,6 +6,7 @@ export type ProjectMedia = {
   summary: string
   type: "image" | "video"
   src: string
+  thumb?: string
   poster?: string
 }
 

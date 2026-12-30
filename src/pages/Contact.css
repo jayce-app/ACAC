@@ -59,6 +59,7 @@
 }
 
 .contact-form {
+  position: relative;
   display: grid;
   gap: 1rem;
   margin-top: 1rem;
@@ -100,9 +101,31 @@
   color: var(--slate);
 }
 
-.contact-success a {
+.contact-success a,
+.contact-error a,
+.contact-privacy a {
   color: var(--spark-deep);
   font-weight: 700;
+}
+
+.contact-error {
+  margin: 0;
+  color: #8a2b2b;
+}
+
+.contact-privacy {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--sky-deep);
+}
+
+.contact-honey {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 @media (max-width: 800px) {
