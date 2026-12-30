@@ -9,7 +9,8 @@ Public website for TX Ropers Construction, LLC — Bellville, Texas.
 - **Projects** — Photo gallery (`public/projects/` + `src/data/projects.ts`)
 - **About** — Mission, credentials, service area, hours
 - **Contact** — Office phone/email and quote request form
-- **Privacy** — Quote-form privacy note
+- **Privacy** — Quote-form and review-form privacy note
+- **Review** — Unlisted customer review form at `/review`
 - **Photo uploads** — Unlisted office page at `/office/photos`
 
 ## Hours

@@ -66,7 +66,7 @@ export const pageSeo: PageSeo[] = [
     path: "/privacy",
     title: "Privacy | TX Ropers Construction",
     description:
-      "How TX Ropers Construction handles quote-request details submitted through this website.",
+      "How TX Ropers Construction handles quote requests and customer review forms submitted through this website.",
     priority: 0.3,
     changefreq: "yearly",
   },
@@ -80,7 +80,7 @@ export const pageSeo: PageSeo[] = [
   },
 ];
 
-export const hiddenPaths = ["/employee", "/office/photos"];
+export const hiddenPaths = ["/employee", "/office/photos", "/review"];
 
 export function isHiddenPath(pathname: string): boolean {
   const normalized = pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;

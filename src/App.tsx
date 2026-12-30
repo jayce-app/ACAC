@@ -8,6 +8,7 @@ import { Home } from "./pages/Home";
 import { PhotoAdmin } from "./pages/PhotoAdmin";
 import { Privacy } from "./pages/Privacy";
 import { Projects } from "./pages/Projects";
+import { Review } from "./pages/Review";
 import { SeoKeywords } from "./pages/SeoKeywords";
 import { Services } from "./pages/Services";
 
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/copyright" element={<Copyright />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/review" element={<Review />} />
           <Route path="/southeast-texas-construction" element={<SeoKeywords />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

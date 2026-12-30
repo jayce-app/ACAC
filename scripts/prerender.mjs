@@ -55,8 +55,14 @@ const pages = [
     path: "/privacy",
     title: "Privacy | TX Ropers Construction",
     description:
-      "How TX Ropers Construction handles quote-request details submitted through this website.",
+      "How TX Ropers Construction handles quote requests and customer review forms submitted through this website.",
     index: true,
+  },
+  {
+    path: "/review",
+    title: "How did we do? | TX Ropers Construction",
+    description: "Private customer review form for TX Ropers Construction.",
+    index: false,
   },
   {
     path: "/southeast-texas-construction",

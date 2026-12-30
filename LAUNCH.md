@@ -46,6 +46,22 @@ Until that activation click, the form will show an error and the office phone nu
 
 Spam protection on the form: a hidden field and a short delay check. FormSubmit also filters spam.
 
+## 2b. Customer review form
+
+Email customers this link:
+
+`https://www.txropersconstruction.com/review`
+
+The form uses the same FormSubmit delivery as the quote form, so the same one-time sales@ activation covers both. Answers go only to the office. Nothing is published automatically.
+
+To add an approved review to the homepage later:
+
+1. Open the review email and confirm the consent line says **YES**
+2. Edit `src/data/reviews.ts` and add the customer name and approved quote to `items`
+3. Commit and deploy
+
+Leave `items` empty until you have a real approved review.
+
 ## 3. Hidden photo uploader
 
 Jayce adds photos at:
@@ -89,5 +105,6 @@ If Render shows a different apex IP or asks for an `ALIAS`/`ANAME`, use the valu
 
 - Confirm `/`, `/services`, `/projects`, `/about`, `/contact`, `/privacy` load on refresh
 - Confirm the quote form delivers to sales@
+- Confirm `/review` loads directly and delivers to sales@
 - Confirm `/office/photos` is unlisted and requires sign-in
 - Confirm the employee Login button is gone

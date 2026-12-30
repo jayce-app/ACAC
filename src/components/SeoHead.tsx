@@ -47,6 +47,18 @@ export function SeoHead() {
   }, []);
 
   useEffect(() => {
+    if (pathname === "/review" || pathname === "/review/") {
+      document.title = `How did we do? | ${company.name}`;
+      upsertMeta(
+        "name",
+        "description",
+        "Private customer review form for TX Ropers Construction.",
+      );
+      upsertMeta("name", "robots", "noindex, nofollow");
+      upsertLink("canonical", `${siteUrl}/review`);
+      return;
+    }
+
     if (isHiddenPath(pathname)) {
       document.title = `${company.name}`;
       upsertMeta("name", "description", "Private page for TX Ropers Construction.");

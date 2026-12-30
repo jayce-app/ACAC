@@ -4,6 +4,8 @@ Disallow: /employee
 Disallow: /employee/
 Disallow: /office
 Disallow: /office/
+Disallow: /review
+Disallow: /review/
 
 # Primary sitemap for Google, Bing, and other crawlers
 Sitemap: https://www.txropersconstruction.com/sitemap.xml
