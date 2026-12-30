@@ -217,8 +217,10 @@
 
 .site-footer__links {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-md);
   align-items: flex-start;
+  max-width: 100%;
 }
 
 .site-footer__links a {
@@ -235,9 +237,10 @@
 .site-footer__crawl {
   max-width: var(--max);
   margin: 1rem auto 0;
-  padding: 0 var(--space-md);
+  padding: 0;
   font-size: 0.75rem;
   color: var(--zinc);
+  overflow-wrap: anywhere;
 }
 
 .site-footer__crawl a {
@@ -268,5 +271,10 @@
 
   .site-nav__cta {
     margin-left: 0;
+  }
+
+  .site-footer__inner,
+  .site-footer__links {
+    width: 100%;
   }
 }

@@ -7,26 +7,7 @@ const FENCES_KEY = "txr-geofences-v1";
 const INVITES_KEY = "txr-employee-invites-v1";
 const SESSION_KEY = "txr-employee-session-v1";
 
-const seedEmployees: Employee[] = [
-  {
-    id: "local-admin",
-    email: "admin@txropersconstruction.com",
-    password: "ropers2026",
-    name: "Jayce Johnson",
-    phone: "979-353-1292",
-    role: "admin",
-    status: "active",
-  },
-  {
-    id: "local-crew",
-    email: "crew@txropersconstruction.com",
-    password: "crew2026",
-    name: "Crew Member",
-    phone: "",
-    role: "employee",
-    status: "active",
-  },
-];
+const seedEmployees: Employee[] = [];
 
 const seedDocuments: InternalDocument[] = [];
 

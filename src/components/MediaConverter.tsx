@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import heic2any from "heic2any";
+import { uploadProjectPhoto } from "../lib/projectPhotos";
 import "./MediaConverter.css";
 
 type QueueItem = {
@@ -38,54 +39,10 @@ async function fileToJpegBlob(file: File): Promise<Blob> {
   }
 
   if (/^image\/(jpeg|png|webp)$/i.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name)) {
-    const bitmap = await createImageBitmap(file);
-    const canvas = document.createElement("canvas");
-    canvas.width = bitmap.width;
-    canvas.height = bitmap.height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("Canvas unavailable");
-    ctx.drawImage(bitmap, 0, 0);
-    bitmap.close();
-    const blob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob(
-        (b) => (b ? resolve(b) : reject(new Error("JPEG encode failed"))),
-        "image/jpeg",
-        0.88,
-      );
-    });
-    return blob;
+    return file;
   }
 
   throw new Error("Use HEIC, JPG, PNG, or WebP");
-}
-
-async function uploadJpeg(name: string, blob: Blob): Promise<string> {
-  const res = await fetch(`/api/project-photos?name=${encodeURIComponent(name)}`, {
-    method: "POST",
-    headers: { "Content-Type": "image/jpeg" },
-    body: blob,
-  });
-  const data = (await res.json()) as { ok: boolean; src?: string; error?: string };
-  if (!res.ok || !data.ok || !data.src) {
-    throw new Error(data.error || "Upload failed — is the preview server running?");
-  }
-  return data.src;
-}
-
-async function publishToRepo(): Promise<string> {
-  const res = await fetch("/api/project-photos/publish", { method: "POST" });
-  const data = (await res.json()) as {
-    ok: boolean;
-    committed?: boolean;
-    pushed?: boolean;
-    error?: string;
-  };
-  if (!res.ok || !data.ok) {
-    throw new Error(data.error || "Publish failed");
-  }
-  if (data.committed && data.pushed) return "Saved to Projects and pushed to the repo.";
-  if (data.committed) return "Committed locally — push may need a retry.";
-  return "Already on Projects (nothing new to commit).";
 }
 
 export function MediaConverter() {
@@ -116,13 +73,13 @@ export function MediaConverter() {
       let uploaded = 0;
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-        const id = seeded[i].id;
+        const id = seeded[i]!.id;
         try {
           patchItem(id, { status: "converting" });
           const blob = await fileToJpegBlob(file);
           patchItem(id, { status: "uploading" });
-          const src = await uploadJpeg(jpgName(file.name), blob);
-          patchItem(id, { status: "done", src });
+          const photo = await uploadProjectPhoto(jpgName(file.name), blob);
+          patchItem(id, { status: "done", src: photo.thumb || photo.src });
           uploaded += 1;
         } catch (err) {
           patchItem(id, {
@@ -132,20 +89,11 @@ export function MediaConverter() {
         }
       }
 
-      if (uploaded > 0) {
-        try {
-          const msg = await publishToRepo();
-          setBanner(`${uploaded} photo${uploaded === 1 ? "" : "s"} added. ${msg}`);
-        } catch (err) {
-          setBanner(
-            `${uploaded} photo${uploaded === 1 ? "" : "s"} saved to Projects on this preview. Publish note: ${
-              err instanceof Error ? err.message : "could not push"
-            }`,
-          );
-        }
-      } else {
-        setBanner("No photos were uploaded.");
-      }
+      setBanner(
+        uploaded > 0
+          ? `${uploaded} photo${uploaded === 1 ? "" : "s"} added to Projects.`
+          : "No photos were uploaded.",
+      );
 
       setBusy(false);
       if (inputRef.current) inputRef.current.value = "";
@@ -155,10 +103,10 @@ export function MediaConverter() {
 
   return (
     <div className="media-converter">
-      <h2 id="media-converter-title">Project photo dump</h2>
+      <h2 id="media-converter-title">Add project photos</h2>
       <p>
-        Drop job photos here (HEIC from iPhone is fine). They convert in your browser, land in the
-        Projects gallery, and publish to the site branch when the preview server can push.
+        Drop job photos here (HEIC from iPhone is fine). They convert in your browser and appear on
+        the Projects page for every visitor.
       </p>
 
       <div
@@ -199,10 +147,13 @@ export function MediaConverter() {
 
       {banner ? (
         <p className="media-converter__banner" role="status">
-          {banner}{" "}
-          <Link to="/projects">Open Projects</Link>
+          {banner} <Link to="/projects">Open Projects</Link>
         </p>
-      ) : null}
+      ) : (
+        <p className="media-converter__hint">
+          After upload, check <Link to="/projects">Projects</Link> to confirm the photos are live.
+        </p>
+      )}
 
       {items.length > 0 ? (
         <ul className="media-converter__list">
@@ -224,7 +175,7 @@ export function MediaConverter() {
                 >
                   {item.status === "queued" && "Queued"}
                   {item.status === "converting" && "Converting…"}
-                  {item.status === "uploading" && "Sending to Projects…"}
+                  {item.status === "uploading" && "Saving to Projects…"}
                   {item.status === "done" && "On Projects"}
                   {item.status === "error" && (item.error || "Error")}
                 </span>
@@ -232,12 +183,7 @@ export function MediaConverter() {
             </li>
           ))}
         </ul>
-      ) : (
-        <p className="media-converter__hint">
-          Works while this site preview is running. Dump a batch, then check{" "}
-          <Link to="/projects">Projects</Link>.
-        </p>
-      )}
+      ) : null}
     </div>
   );
 }

@@ -37,9 +37,10 @@ export const serviceGroups = [
   {
     id: "metal-steel",
     title: "Metal buildings & structural steel",
-    text: "Shops, barns, covered arenas, metal structures, structural steel, and metal framing — finished for real Texas use, with certified welders on the team.",
+    text: "Shops, barns, barndominiums, covered arenas, metal structures, structural steel, and metal framing — finished for real Texas use, with certified welders on the team.",
     includes: [
       "Metal buildings & shops",
+      "Barndominiums",
       "Barns & covered arenas",
       "Structural steel",
       "Metal framing & welding",
@@ -101,7 +102,7 @@ export const process = [
   {
     step: "01",
     title: "Tell us what you need",
-    text: "Send your name, address, phone, email, and a quick description of the project through our quote form.",
+    text: "Send your name, town, phone, email, and a quick description of the project through our quote form.",
   },
   {
     step: "02",

@@ -1,17 +1,11 @@
-import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { company } from "../data/content";
 import { seoKeywords, seoLocations, seoTopics } from "../data/seo";
 import "./SeoKeywords.css";
 
-const MediaConverter = lazy(() =>
-  import("../components/MediaConverter").then((m) => ({ default: m.MediaConverter })),
-);
-
 /**
  * Crawlable keyword / service-area page.
  * Intentionally omitted from primary navigation; discoverable via sitemap + footer.
- * Also hosts the on-device photo converter tool at the bottom.
  */
 export function SeoKeywords() {
   return (
@@ -21,8 +15,8 @@ export function SeoKeywords() {
           <p className="eyebrow">Service coverage</p>
           <h1>Southeast Texas construction resources</h1>
           <p>
-            {company.legal} is a Bellville general contractor offering metal buildings, dirt and
-            site work, structural steel, and turnkey construction across Southeast Texas.
+            {company.legal} is a Bellville general contractor offering metal buildings, barndominiums,
+            dirt and site work, structural steel, and turnkey construction across Southeast Texas.
           </p>
         </div>
       </header>
@@ -66,12 +60,6 @@ export function SeoKeywords() {
             <a href={company.emailHref}>{company.email}</a> ·{" "}
             <Link to="/contact">Contact form</Link> · <Link to="/services">Services</Link>
           </p>
-
-          <section aria-labelledby="media-converter-title">
-            <Suspense fallback={<p className="seo-converter-loading">Loading photo converter…</p>}>
-              <MediaConverter />
-            </Suspense>
-          </section>
         </div>
       </section>
     </div>

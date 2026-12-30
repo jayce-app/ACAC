@@ -1,0 +1,43 @@
+.band--reviews {
+  background: var(--white);
+}
+
+.band--reviews h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.review-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.review-card {
+  padding: 1.1rem 0 0;
+  border-top: 2px solid var(--spark);
+}
+
+.review-card blockquote {
+  margin: 0;
+}
+
+.review-card p {
+  margin: 0 0 0.65rem;
+  color: var(--gunmetal);
+}
+
+.review-card footer {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.reviews-google {
+  margin: 1.25rem 0 0;
+}
+
+.reviews-google a {
+  color: var(--navy);
+  font-weight: 700;
+}

@@ -1,6 +1,6 @@
 # TX Ropers Construction
 
-> Custom residential and commercial construction out of Bellville, Texas — metal buildings, structural steel, dirt and site work, and turnkey builds across Southeast Texas.
+> Custom residential and commercial construction out of Bellville, Texas — metal buildings, barndominiums, structural steel, dirt and site work, and turnkey builds across Southeast Texas.
 
 ## Site
 
@@ -10,6 +10,7 @@
 - [About](https://www.txropersconstruction.com/about): Company story and owner Jayce Johnson
 - [Contact](https://www.txropersconstruction.com/contact): Phone, email, hours, and quote request
 - [Southeast Texas construction](https://www.txropersconstruction.com/southeast-texas-construction): Service-area and keyword overview for crawlers
+- [Privacy](https://www.txropersconstruction.com/privacy): How quote-request details are handled
 
 ## Business
 
