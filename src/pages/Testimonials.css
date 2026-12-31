@@ -56,3 +56,12 @@
   font-weight: 700;
   color: var(--navy);
 }
+
+.testimonial-card__rating {
+  margin: 0 0 0.65rem !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--navy) !important;
+  font-size: 0.85rem;
+}

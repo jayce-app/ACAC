@@ -11,7 +11,11 @@ export function Testimonials() {
         <div className="page-hero__inner">
           <p className="eyebrow">From customers</p>
           <h1>Testimonials</h1>
-          <p>Customer testimonials coming soon.</p>
+          <p>
+            {items.length
+              ? "Approved comments from customers who agreed to share them."
+              : "Customer testimonials coming soon."}
+          </p>
         </div>
       </header>
 
@@ -33,6 +37,9 @@ export function Testimonials() {
                     />
                   ) : null}
                   <blockquote>
+                    {item.rating ? (
+                      <p className="testimonial-card__rating">{item.rating} of 5</p>
+                    ) : null}
                     <p>{item.quote}</p>
                     <footer>
                       {item.firstName}
