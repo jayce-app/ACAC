@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { approvedTestimonials } from "../data/testimonials";
+import { approvedTestimonials, type Testimonial } from "../data/testimonials";
 import "./Testimonials.css";
 
 function StarRating({ rating }: { rating: number }) {
@@ -23,8 +24,25 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
+function photoAltText(item: Testimonial) {
+  return (
+    item.photoAlt?.trim() ||
+    `${item.firstName} project${item.projectType ? `: ${item.projectType}` : ""}`
+  );
+}
+
 export function Testimonials() {
   const items = approvedTestimonials();
+  const [activePhoto, setActivePhoto] = useState<Testimonial | null>(null);
+
+  useEffect(() => {
+    if (!activePhoto) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActivePhoto(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activePhoto]);
 
   return (
     <div className="testimonials-page">
@@ -48,26 +66,35 @@ export function Testimonials() {
 
           {items.length ? (
             <ul className="testimonial-list">
-              {items.map((item) => (
-                <li key={`${item.firstName}-${item.town}-${item.quote.slice(0, 24)}`} className="testimonial-card">
-                  {item.photo ? (
-                    <img
-                      className="testimonial-card__photo"
-                      src={item.photo}
-                      alt={`${item.firstName} project${item.projectType ? `: ${item.projectType}` : ""}`}
-                    />
-                  ) : null}
-                  <blockquote>
-                    {item.rating ? <StarRating rating={item.rating} /> : null}
-                    <p>{item.quote}</p>
-                    <footer>
-                      {item.firstName}
-                      {item.town ? ` · ${item.town}` : ""}
-                      {item.projectType ? ` · ${item.projectType}` : ""}
-                    </footer>
-                  </blockquote>
-                </li>
-              ))}
+              {items.map((item) => {
+                const alt = photoAltText(item);
+                return (
+                  <li
+                    key={`${item.firstName}-${item.town}-${item.quote.slice(0, 24)}`}
+                    className={item.photo ? "testimonial-card has-photo" : "testimonial-card"}
+                  >
+                    {item.photo ? (
+                      <button
+                        type="button"
+                        className="testimonial-card__photo-btn"
+                        aria-label={`View photo larger: ${alt}`}
+                        onClick={() => setActivePhoto(item)}
+                      >
+                        <img className="testimonial-card__photo" src={item.photo} alt={alt} />
+                      </button>
+                    ) : null}
+                    <blockquote>
+                      {item.rating ? <StarRating rating={item.rating} /> : null}
+                      <p>{item.quote}</p>
+                      <footer>
+                        {item.firstName}
+                        {item.town ? ` · ${item.town}` : ""}
+                        {item.projectType ? ` · ${item.projectType}` : ""}
+                      </footer>
+                    </blockquote>
+                  </li>
+                );
+              })}
             </ul>
           ) : (
             <div className="testimonials-empty">
@@ -79,6 +106,31 @@ export function Testimonials() {
           )}
         </div>
       </section>
+
+      {activePhoto?.photo ? (
+        <div
+          className="testimonial-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={photoAltText(activePhoto)}
+          onClick={() => setActivePhoto(null)}
+        >
+          <button
+            type="button"
+            className="testimonial-lightbox__close"
+            aria-label="Close"
+            onClick={() => setActivePhoto(null)}
+          >
+            Close
+          </button>
+          <figure
+            className="testimonial-lightbox__figure"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <img src={activePhoto.photo} alt={photoAltText(activePhoto)} />
+          </figure>
+        </div>
+      ) : null}
     </div>
   );
 }
