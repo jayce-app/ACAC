@@ -6,6 +6,7 @@ import { Admin } from "./pages/Admin";
 import { Education } from "./pages/Education";
 import { Home } from "./pages/Home";
 import { Members } from "./pages/Members";
+import { LoungeBackroom } from "./pages/LoungeBackroom";
 import { Membership } from "./pages/Membership";
 import { Permits } from "./pages/Permits";
 import { Privacy } from "./pages/Privacy";
@@ -24,6 +25,7 @@ export default function App() {
             <Route path="/apply" element={<Apply />} />
             <Route path="/membership" element={<Membership />} />
             <Route path="/lounge" element={<Membership />} />
+            <Route path="/lounge/backroom" element={<LoungeBackroom />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/permits" element={<Permits />} />
             <Route path="/education" element={<Education />} />

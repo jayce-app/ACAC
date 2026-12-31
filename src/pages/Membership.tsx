@@ -3,35 +3,26 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { discussionBoards } from "../data/content";
 import { useMemberTools } from "../data/useMemberTools";
+import { MemberDashboard } from "./MemberDashboard";
 import "./Membership.css";
 
-type MemberPanel = "discussions" | "bids" | "forum";
+type MemberPanel = "home" | "discussions" | "bids";
 
 const loungeTools: { id: MemberPanel; label: string; hint: string }[] = [
+  { id: "home", label: "Dashboard", hint: "Your info and private job calendar" },
   { id: "bids", label: "Bid board", hint: "Jobs posted by members" },
-  { id: "forum", label: "Anonymous forum", hint: "Post-only member notices" },
   { id: "discussions", label: "Discussion boards", hint: "Referrals, practices, and specialties" },
 ];
 
 export function Membership() {
   const { member, login, isAdmin } = useAuth();
-  const {
-    bids,
-    liveForumPosts,
-    postsByBoard,
-    loading,
-    addBid,
-    submitForumPost,
-    addBoardPost,
-  } = useMemberTools();
-  const [panel, setPanel] = useState<MemberPanel>("bids");
+  const { bids, postsByBoard, loading, addBid, addBoardPost } = useMemberTools();
+  const [panel, setPanel] = useState<MemberPanel>("home");
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeBoard, setActiveBoard] = useState(discussionBoards[0].id);
   const [newTitle, setNewTitle] = useState("");
   const [newBody, setNewBody] = useState("");
-  const [forumNotice, setForumNotice] = useState<string | null>(null);
-  const [forumAttest, setForumAttest] = useState(false);
 
   const board = useMemo(
     () => discussionBoards.find((b) => b.id === activeBoard) ?? discussionBoards[0],
@@ -78,24 +69,6 @@ export function Membership() {
     form.reset();
   }
 
-  async function onForumPost(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!member) return;
-    if (!forumAttest) {
-      setForumNotice("Confirm the attestation before posting.");
-      return;
-    }
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    await submitForumPost({
-      title: String(data.get("title")).trim(),
-      body: String(data.get("body")).trim(),
-    });
-    form.reset();
-    setForumAttest(false);
-    setForumNotice("Posted anonymously. There are no replies or comments on this forum.");
-  }
-
   if (member) {
     return (
       <div className="membership membership--member">
@@ -105,8 +78,8 @@ export function Membership() {
               <p className="eyebrow">Members Lounge</p>
               <h1>Welcome, {member.name}</h1>
               <p>
-                Bid work, share notices, and talk shop with vetted Austin County contractors.
-                Association tools stay members-only.
+                Your private dashboard, job calendar, and member tools. Association resources stay
+                members-only.
               </p>
             </div>
             <aside className="member-identity" aria-label="Signed-in member">
@@ -150,7 +123,9 @@ export function Membership() {
             </aside>
 
             <div className="boards__panel">
-              {loading ? (
+              {panel === "home" && <MemberDashboard />}
+
+              {panel !== "home" && loading ? (
                 <p className="empty-note" role="status">
                   Loading lounge tools…
                 </p>
@@ -222,110 +197,6 @@ export function Membership() {
                           </p>
                           <p>{bid.details}</p>
                           <p className="post__contact">Contact: {bid.contact}</p>
-                        </li>
-                      ))
-                    )}
-                  </ul>
-                </>
-              )}
-
-              {panel === "forum" && (
-                <>
-                  <header className="boards__header">
-                    <p className="boards__kicker">Members only</p>
-                    <h2>Anonymous member forum</h2>
-                    <p>
-                      An open, members-only forum. Posts are anonymous. There are no replies or
-                      comments — you can post, and that is it.
-                    </p>
-                  </header>
-
-                  <div className="legal-callout legal-callout--strong" role="note">
-                    <p>
-                      <strong>Disclaimer:</strong> ACAC does not bear any responsibility for what is
-                      posted on this forum. Posts are the sole responsibility of the individual who
-                      submits them. ACAC does not verify, endorse, warrant, or guarantee the accuracy
-                      of any post. Use your own judgment and verify information independently before
-                      acting.
-                    </p>
-                  </div>
-
-                  <div className="legal-callout">
-                    <p>
-                      <strong>Posting rules:</strong> share only firsthand facts you believe are
-                      true. Do not include SSNs, bank numbers, medical details, or rumor. False or
-                      malicious posts can create legal risk for you. See{" "}
-                      <Link to="/terms">Terms</Link>.
-                    </p>
-                  </div>
-
-                  {forumNotice ? (
-                    <p className="form-alert" role="status">
-                      {forumNotice}
-                    </p>
-                  ) : null}
-
-                  <form className="post-form" onSubmit={(e) => void onForumPost(e)}>
-                    <h3 className="post-form__title">Write a notice</h3>
-                    <label>
-                      <span>Title</span>
-                      <input name="title" required maxLength={120} />
-                    </label>
-                    <label>
-                      <span>Post</span>
-                      <textarea
-                        name="body"
-                        required
-                        rows={5}
-                        maxLength={2000}
-                        placeholder="Write your notice for fellow members."
-                      />
-                    </label>
-                    <label className="attest-check">
-                      <input
-                        type="checkbox"
-                        checked={forumAttest}
-                        onChange={(e) => setForumAttest(e.target.checked)}
-                        required
-                      />
-                      <span>
-                        I attest this post is based on firsthand facts I believe are true, does not
-                        include sensitive personal data, and is submitted in good faith. I understand
-                        my name will not appear, and ACAC is not responsible for this post.
-                      </span>
-                    </label>
-                    <button type="submit" className="btn btn--primary">
-                      Post anonymously
-                    </button>
-                  </form>
-
-                  <div className="panel-list-head">
-                    <h3 className="admin-subhead">Forum posts</h3>
-                    <p>
-                      {liveForumPosts.length === 0
-                        ? "No notices yet"
-                        : `${liveForumPosts.length} posted`}
-                    </p>
-                  </div>
-                  <p className="forum-board-note">
-                    Anonymous posts only — no replies, no comments, no names.
-                  </p>
-                  <ul className="post-list">
-                    {liveForumPosts.length === 0 ? (
-                      <li className="empty-state">
-                        <p className="empty-state__label">Anonymous forum</p>
-                        <h3>No posts yet</h3>
-                        <p>Be the first to post a notice. Names stay hidden, and there are no replies.</p>
-                      </li>
-                    ) : (
-                      liveForumPosts.map((entry) => (
-                        <li key={entry.id} className="post post--forum">
-                          <div className="post__meta">
-                            <span className="badge">anonymous</span>
-                            <time dateTime={entry.date}>{entry.date}</time>
-                          </div>
-                          <h3>{entry.title}</h3>
-                          <p>{entry.body}</p>
                         </li>
                       ))
                     )}
@@ -473,12 +344,12 @@ export function Membership() {
             <h2>What the lounge includes</h2>
             <ul>
               <li>
-                <strong>Bid board</strong>
-                <span>Post jobs and connect with members who can take the work.</span>
+                <strong>Member dashboard</strong>
+                <span>Your contact details and a private job calendar for your own schedule.</span>
               </li>
               <li>
-                <strong>Anonymous forum</strong>
-                <span>Share a members-only notice. Posts are anonymous and have no replies.</span>
+                <strong>Bid board</strong>
+                <span>Post jobs and connect with members who can take the work.</span>
               </li>
               <li>
                 <strong>Discussion boards</strong>
