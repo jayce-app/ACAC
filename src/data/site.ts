@@ -40,6 +40,14 @@ export const pageSeo: PageSeo[] = [
     changefreq: "weekly",
   },
   {
+    path: "/testimonials",
+    title: "Testimonials | TX Ropers Construction",
+    description:
+      "Customer testimonials for TX Ropers Construction in Bellville, Texas. Approved comments will be posted here.",
+    priority: 0.6,
+    changefreq: "monthly",
+  },
+  {
     path: "/about",
     title: "About | TX Ropers Construction — Bellville, Texas",
     description:

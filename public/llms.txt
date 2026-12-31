@@ -8,6 +8,8 @@
 - [Services](https://txropersconstruction.com/services): General construction, metal buildings & structural steel, dirt & site work, plus service area
 - [Projects](https://txropersconstruction.com/projects): Photo gallery of completed and in-progress jobs
 - [About](https://txropersconstruction.com/about): Company story and owner Jayce Johnson
+- [Testimonials](https://txropersconstruction.com/testimonials): Approved customer comments
+- [Leave a Review](https://txropersconstruction.com/review): Customer review form
 - [Contact](https://txropersconstruction.com/contact): Phone, email, hours, and quote request
 - [Southeast Texas construction](https://txropersconstruction.com/southeast-texas-construction): Service-area and keyword overview for crawlers
 - [Privacy](https://txropersconstruction.com/privacy): How quote-request details are handled

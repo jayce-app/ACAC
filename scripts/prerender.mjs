@@ -31,6 +31,13 @@ const pages = [
     index: true,
   },
   {
+    path: "/testimonials",
+    title: "Testimonials | TX Ropers Construction",
+    description:
+      "Customer testimonials for TX Ropers Construction in Bellville, Texas. Approved comments will be posted here.",
+    index: true,
+  },
+  {
     path: "/about",
     title: "About | TX Ropers Construction — Bellville, Texas",
     description:
