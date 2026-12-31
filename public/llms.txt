@@ -4,13 +4,13 @@
 
 ## Site
 
-- [Home](https://www.txropersconstruction.com/): Overview, featured work, and how to request a quote
-- [Services](https://www.txropersconstruction.com/services): General construction, metal buildings & structural steel, dirt & site work, plus service area
-- [Projects](https://www.txropersconstruction.com/projects): Photo gallery of completed and in-progress jobs
-- [About](https://www.txropersconstruction.com/about): Company story and owner Jayce Johnson
-- [Contact](https://www.txropersconstruction.com/contact): Phone, email, hours, and quote request
-- [Southeast Texas construction](https://www.txropersconstruction.com/southeast-texas-construction): Service-area and keyword overview for crawlers
-- [Privacy](https://www.txropersconstruction.com/privacy): How quote-request details are handled
+- [Home](https://txropersconstruction.com/): Overview, featured work, and how to request a quote
+- [Services](https://txropersconstruction.com/services): General construction, metal buildings & structural steel, dirt & site work, plus service area
+- [Projects](https://txropersconstruction.com/projects): Photo gallery of completed and in-progress jobs
+- [About](https://txropersconstruction.com/about): Company story and owner Jayce Johnson
+- [Contact](https://txropersconstruction.com/contact): Phone, email, hours, and quote request
+- [Southeast Texas construction](https://txropersconstruction.com/southeast-texas-construction): Service-area and keyword overview for crawlers
+- [Privacy](https://txropersconstruction.com/privacy): How quote-request details are handled
 
 ## Business
 
@@ -25,4 +25,4 @@
 
 ## Contact for humans
 
-Prefer the [contact page](https://www.txropersconstruction.com/contact) or call 979-353-1292 for project quotes.
+Prefer the [contact page](https://txropersconstruction.com/contact) or call 979-353-1292 for project quotes.

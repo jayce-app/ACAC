@@ -1,5 +1,5 @@
 /** Canonical public site URL (no trailing slash). */
-export const siteUrl = "https://www.txropersconstruction.com";
+export const siteUrl = "https://txropersconstruction.com";
 
 export type PageSeo = {
   path: string;

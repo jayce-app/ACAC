@@ -23,11 +23,17 @@
   font-size: 1.05rem;
 }
 
+.about-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.15rem;
+  margin-top: 0.75rem;
+}
+
 .about-social {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  margin-top: 0.75rem;
   text-decoration: none;
   font-weight: 600;
   color: var(--iron);

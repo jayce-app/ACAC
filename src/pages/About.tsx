@@ -15,18 +15,32 @@ export function About() {
             {about.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
-            <a
-              className="about-social"
-              href={company.facebook}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="TX Ropers Construction on Facebook"
-            >
-              <span className="about-social__icon" aria-hidden="true">
-                f
-              </span>
-              Facebook
-            </a>
+            <div className="about-socials">
+              <a
+                className="about-social"
+                href={company.facebook}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="TX Ropers Construction on Facebook"
+              >
+                <span className="about-social__icon" aria-hidden="true">
+                  f
+                </span>
+                Facebook
+              </a>
+              <a
+                className="about-social"
+                href={company.instagram}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="TX Ropers Construction on Instagram"
+              >
+                <span className="about-social__icon" aria-hidden="true">
+                  ig
+                </span>
+                Instagram
+              </a>
+            </div>
           </div>
 
           <aside className="about-aside" aria-labelledby="about-contact-title">

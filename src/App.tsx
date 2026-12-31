@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { MarketingLayout } from "./components/MarketingLayout";
+import { ScrollToTop } from "./components/ScrollToTop";
 import { SeoHead } from "./components/SeoHead";
 import { About } from "./pages/About";
 import { Contact } from "./pages/Contact";
@@ -16,6 +17,7 @@ export default function App() {
   return (
     <>
       <SeoHead />
+      <ScrollToTop />
       <Routes>
         <Route path="/office/photos" element={<PhotoAdmin />} />
         <Route path="/employee/*" element={<Navigate to="/" replace />} />

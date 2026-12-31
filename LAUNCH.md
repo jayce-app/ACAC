@@ -2,7 +2,7 @@
 
 This file is for Jayce. Code changes are in the pull request. These steps are the ones that still have to be done by hand. Do not merge until you are ready.
 
-The live preview is still `https://tx-ropers-construction.onrender.com/`. The public domain should become `https://www.txropersconstruction.com`.
+The live site is `https://txropersconstruction.com`. `www` redirects to that apex domain.
 
 ## Already true today
 
@@ -48,9 +48,9 @@ Spam protection on the form: a hidden field and a short delay check. FormSubmit 
 
 ## 2b. Customer review form
 
-Email customers this link:
+Customers can open the Reviews tab, or use this direct link:
 
-`https://www.txropersconstruction.com/review`
+`https://txropersconstruction.com/review`
 
 The form uses the same FormSubmit delivery as the quote form, so the same one-time sales@ activation covers both. Answers go only to the office. Nothing is published automatically.
 
@@ -66,7 +66,7 @@ Leave `items` empty until you have a real approved review.
 
 Jayce adds photos at:
 
-`https://www.txropersconstruction.com/office/photos`
+`https://txropersconstruction.com/office/photos`
 
 That URL is not linked in the public navigation. Visitors will not see it unless they are given the address.
 
@@ -97,7 +97,7 @@ Do not change Google email records.
    - Replace the apex Squarespace `A` records with one `A` record pointing to `216.24.57.1`
    - Leave every `MX` and Google `TXT` / DKIM record as it is
 5. Back in Render, click **Verify**
-6. Wait for HTTPS, then open `https://www.txropersconstruction.com/`
+6. Wait for HTTPS, then open `https://txropersconstruction.com/`
 
 If Render shows a different apex IP or asks for an `ALIAS`/`ANAME`, use the values on the Custom Domains screen. Those values win over this note.
 

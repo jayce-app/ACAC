@@ -9,6 +9,7 @@ const links = [
   { to: "/projects", label: "Projects" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
+  { to: "/review", label: "Reviews" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -60,6 +61,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <br />
               <a href={company.facebook} target="_blank" rel="noreferrer">
                 Facebook
+              </a>
+              {" · "}
+              <a
+                href={company.instagram}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="TX Ropers Construction on Instagram"
+              >
+                Instagram
               </a>
             </p>
           </div>
