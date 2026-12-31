@@ -152,6 +152,11 @@
   justify-items: start;
 }
 
+.review-follow {
+  margin: 0.35rem 0 0;
+  color: var(--slate);
+}
+
 .review-form .btn {
   justify-self: start;
 }

@@ -1,0 +1,89 @@
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.social-links__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+  border: 1px solid rgba(22, 32, 51, 0.14);
+  background: var(--white);
+  color: var(--iron);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.social-links__item:hover {
+  border-color: var(--spark-deep);
+  color: var(--navy);
+}
+
+.social-links__icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--iron);
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.social-links__icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+}
+
+.social-links--dark .social-links__item {
+  border-color: rgba(230, 231, 232, 0.28);
+  background: transparent;
+  color: var(--chrome);
+}
+
+.social-links--dark .social-links__item:hover {
+  border-color: var(--spark);
+  color: var(--white);
+}
+
+.social-links--dark .social-links__icon {
+  background: var(--spark);
+  color: var(--iron);
+}
+
+.follow-projects {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  background: var(--white);
+  border-top: 3px solid var(--spark);
+  box-shadow: 0 12px 40px rgba(12, 18, 25, 0.06);
+}
+
+.follow-projects h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  margin-bottom: 0.45rem;
+}
+
+.follow-projects p {
+  margin: 0 0 1rem;
+  color: var(--slate);
+  max-width: 36rem;
+}
+
+.site-footer__social {
+  margin-top: 1rem;
+}
+
+@media (max-width: 560px) {
+  .social-links__item {
+    flex: 1 1 9.5rem;
+  }
+
+  .follow-projects {
+    padding: 1.15rem;
+  }
+}
