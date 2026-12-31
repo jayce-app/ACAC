@@ -7,6 +7,7 @@
     "dev": "vite",
     "prebuild": "node scripts/update-education-calendar.mjs --soft",
     "build": "tsc -b && vite build",
+    "postbuild": "node scripts/generate-spa-fallbacks.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "update:education": "node scripts/update-education-calendar.mjs"

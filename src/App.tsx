@@ -23,6 +23,7 @@ export default function App() {
             <Route path="/members" element={<Members />} />
             <Route path="/apply" element={<Apply />} />
             <Route path="/membership" element={<Membership />} />
+            <Route path="/lounge" element={<Membership />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/permits" element={<Permits />} />
             <Route path="/education" element={<Education />} />
