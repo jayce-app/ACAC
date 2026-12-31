@@ -31,4 +31,4 @@ npm run update:education   # refresh DWC + TACCA calendar listings
 
 Without `.env`, the app uses a local browser demo mode so the UI still works.
 
-A weekly GitHub Action (`.github/workflows/update-education-calendar.yml`) runs the same updater and opens a PR when listings change.
+`npm run build` refreshes the calendar first (`prebuild`). If Texas DWC or TACCA is down or slow, the build keeps the committed `src/data/educationGenerated.json` and continues. The Education page hides dated sessions after they end, and keeps the manually curated hubs. A manual GitHub Action (`.github/workflows/update-education-calendar.yml`) can still refresh the JSON on demand.
