@@ -4,7 +4,8 @@
     url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=70")
       center / cover;
   color: var(--white);
-  padding: var(--space-2xl) var(--space-md) var(--space-xl);
+  padding: clamp(2.4rem, 6vw, 4.25rem) var(--space-md) clamp(2rem, 4vw, 3rem);
+  border-bottom: 3px solid var(--brass);
 }
 
 .members-hero__inner,
@@ -15,12 +16,15 @@
 
 .members-list__inner .disclaimer--compact {
   margin-bottom: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(42, 52, 68, 0.14);
+  padding: 1rem 1.1rem;
+  background: rgba(247, 244, 238, 0.7);
+  border: 1px solid rgba(42, 52, 68, 0.1);
+  border-left: 3px solid var(--brass);
+  max-width: none;
 }
 
 .members-hero h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2rem, 4.4vw, 3.15rem);
   max-width: 12ch;
 }
 
@@ -33,9 +37,44 @@
   padding: var(--space-xl) var(--space-md) var(--space-2xl);
 }
 
+.members-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.35rem;
+}
+
+.members-toolbar h2 {
+  font-size: 1.45rem;
+  margin: 0;
+}
+
+.members-toolbar__kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin: 0 0 0.35rem;
+}
+
 .members-empty {
-  max-width: 34rem;
-  padding: 1.5rem 0;
+  max-width: 38rem;
+  padding: 1.6rem 1.45rem 1.7rem;
+  background: rgba(247, 244, 238, 0.88);
+  border: 1px solid rgba(42, 52, 68, 0.12);
+  border-top: 3px solid var(--brass);
+}
+
+.members-empty__label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin: 0 0 0.45rem;
 }
 
 .members-empty h2 {
@@ -51,46 +90,59 @@
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.member-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  padding: 1.35rem 0;
-  border-top: 1px solid rgba(42, 52, 68, 0.14);
 }
 
-.member-directory li:last-child {
-  border-bottom: 1px solid rgba(42, 52, 68, 0.14);
+.member-card {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  padding: 1.3rem 1.25rem 1.35rem;
+  background: rgba(247, 244, 238, 0.9);
+  border: 1px solid rgba(42, 52, 68, 0.12);
+  border-top: 3px solid var(--brass);
+  min-height: 11.5rem;
 }
 
-.member-row__trade {
+.member-card__trade {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--brass-deep);
-  margin-bottom: 0.25rem;
+  margin: 0 0 0.25rem;
 }
 
-.member-row h2 {
+.member-card h2 {
   font-size: 1.35rem;
   margin-bottom: 0.2rem;
 }
 
-.member-row__name {
+.member-card__name,
+.member-card__area {
   color: var(--slate);
   margin: 0;
 }
 
-.member-row__phone {
+.member-card__area {
+  font-size: 0.92rem;
+}
+
+.member-card__phone {
+  margin-top: 0.85rem;
   font-weight: 700;
   color: var(--ink);
   text-decoration: none;
   border-bottom: 1px solid var(--brass);
-  white-space: nowrap;
+  width: fit-content;
+}
+
+.member-card__phone--muted {
+  border-bottom: none;
+  color: var(--slate);
+  font-weight: 600;
 }
 
 .members-page .eyebrow {
@@ -111,19 +163,36 @@
   font-size: 0.95rem;
   padding: 0.85rem 1.25rem;
   border-radius: var(--radius);
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
-  background: var(--brass);
-  color: var(--ink);
 }
 
-.members-page .btn:hover {
+.members-page .btn--primary {
+  background: var(--brass);
+  color: var(--ink);
+  border: none;
+}
+
+.members-page .btn--primary:hover {
   background: #d8b35a;
 }
 
-@media (max-width: 640px) {
-  .member-row {
-    flex-direction: column;
-    align-items: flex-start;
+.members-page .btn--ghost-dark {
+  background: transparent;
+  color: var(--ink);
+  border-color: rgba(42, 52, 68, 0.28);
+}
+
+.members-page .btn--ghost-dark:hover {
+  border-color: var(--brass);
+}
+
+@media (max-width: 720px) {
+  .member-directory {
+    grid-template-columns: 1fr;
+  }
+
+  .members-page .btn {
+    width: 100%;
   }
 }

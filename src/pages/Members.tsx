@@ -24,8 +24,25 @@ export function Members() {
         <div className="members-list__inner">
           <Disclaimer compact />
 
+          <div className="members-toolbar">
+            <div>
+              <p className="members-toolbar__kicker">Austin County roster</p>
+              <h2>
+                {approvedMembers.length === 0
+                  ? "Vetted contractors"
+                  : `${approvedMembers.length} listed ${approvedMembers.length === 1 ? "member" : "members"}`}
+              </h2>
+            </div>
+            {approvedMembers.length > 0 ? (
+              <Link to="/apply" className="btn btn--ghost-dark">
+                Apply for membership
+              </Link>
+            ) : null}
+          </div>
+
           {approvedMembers.length === 0 ? (
             <div className="members-empty">
+              <p className="members-empty__label">Directory</p>
               <h2>Member list coming soon</h2>
               <p>
                 We are building our roster of vetted contractors. If you are a professional ready to
@@ -38,17 +55,20 @@ export function Members() {
           ) : (
             <ul className="member-directory">
               {approvedMembers.map((m) => (
-                <li key={m.email} className="member-row">
-                  <div>
-                    <p className="member-row__trade">{m.trade}</p>
-                    <h2>{m.company}</h2>
-                    <p className="member-row__name">{m.name}</p>
-                  </div>
+                <li key={m.email} className="member-card">
+                  <p className="member-card__trade">{m.trade}</p>
+                  <h2>{m.company}</h2>
+                  <p className="member-card__name">{m.name}</p>
+                  {m.serviceArea ? (
+                    <p className="member-card__area">{m.serviceArea}</p>
+                  ) : null}
                   {m.phone ? (
-                    <a className="member-row__phone" href={`tel:${m.phone.replace(/\D/g, "")}`}>
+                    <a className="member-card__phone" href={`tel:${m.phone.replace(/\D/g, "")}`}>
                       {m.phone}
                     </a>
-                  ) : null}
+                  ) : (
+                    <p className="member-card__phone member-card__phone--muted">Phone on request</p>
+                  )}
                 </li>
               ))}
             </ul>

@@ -57,6 +57,7 @@ type AuthContextValue = {
   approve: (email: string) => Promise<void>;
   reject: (email: string) => Promise<void>;
   refreshMembers: () => Promise<void>;
+  updateContact: (data: { name: string; phone: string }) => Promise<AuthResult>;
 };
 
 const STORAGE_KEY = "acac-members-v3";
@@ -382,6 +383,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [usingCloud, persistLocal, refreshMembers],
   );
 
+  const updateContact = useCallback(
+    async (data: { name: string; phone: string }): Promise<AuthResult> => {
+      if (!member) return { ok: false, message: "Sign in to update contact details." };
+      const name = data.name.trim();
+      const phone = data.phone.trim();
+      if (!name) return { ok: false, message: "Name is required." };
+
+      if (usingCloud && supabase && member.id) {
+        const { error } = await supabase
+          .from("profiles")
+          .update({ full_name: name, phone })
+          .eq("id", member.id);
+        if (error) return { ok: false, message: error.message };
+        setMember({ ...member, name, phone });
+        await refreshMembers();
+        return { ok: true, message: "Contact details updated." };
+      }
+
+      const list = loadLocalMembers().map((m) =>
+        m.email.toLowerCase() === member.email.toLowerCase() ? { ...m, name, phone } : m,
+      );
+      persistLocal(list);
+      setMember({ ...member, name, phone });
+      return { ok: true, message: "Contact details updated." };
+    },
+    [member, usingCloud, persistLocal, refreshMembers],
+  );
+
   const approvedMembers = useMemo(() => members.filter(isPublicMember), [members]);
   const pendingMembers = useMemo(
     () => members.filter((m) => m.status === "pending"),
@@ -404,6 +433,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       approve,
       reject,
       refreshMembers,
+      updateContact,
     }),
     [
       member,
@@ -419,6 +449,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       approve,
       reject,
       refreshMembers,
+      updateContact,
     ],
   );
 
