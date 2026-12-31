@@ -10,7 +10,7 @@ Public website for TX Ropers Construction, LLC — Bellville, Texas.
 - **About** — Mission, credentials, service area, hours
 - **Contact** — Office phone/email and quote request form
 - **Privacy** — Quote-form and review-form privacy note
-- **Review** — Unlisted customer review form at `/review`
+- **Reviews** — Customer review form at `/review`
 - **Photo uploads** — Unlisted office page at `/office/photos`
 
 ## Hours
@@ -46,7 +46,7 @@ This is a static Vite site. On [Render](https://dashboard.render.com):
 
    | Field | Value |
    |---|---|
-   | Branch | `cursor/tx-ropers-website-9034` until this launch work is merged |
+   | Branch | `cursor/tx-ropers-website-9034` |
    | Build Command | `npm ci && npm run build` |
    | Publish Directory | `dist` |
    | NODE_VERSION (env) | `22` |

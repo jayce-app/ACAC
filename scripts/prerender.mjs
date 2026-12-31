@@ -6,7 +6,7 @@ const dist = path.resolve("dist");
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const { render } = await import(pathToFileURL(path.resolve("dist-ssr/entry-server.js")).href);
 
-const siteUrl = "https://www.txropersconstruction.com";
+const siteUrl = "https://txropersconstruction.com";
 
 const pages = [
   {

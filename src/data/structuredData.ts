@@ -46,7 +46,7 @@ export function buildLocalBusinessJsonLd() {
         closes: "17:00",
       },
     ],
-    sameAs: [company.facebook],
+    sameAs: [company.facebook, company.instagram],
     priceRange: "$$",
     knowsAbout: [
       "Metal buildings",

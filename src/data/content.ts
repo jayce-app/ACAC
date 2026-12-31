@@ -12,6 +12,7 @@ export const company = {
   hoursWeekend: "Saturday and Sunday: Closed",
   hours: "Monday–Friday, 8:00 a.m.–5:00 p.m. · Closed Saturday & Sunday",
   facebook: "https://www.facebook.com/p/TX-Ropers-Construction-LLC-100089307615057/",
+  instagram: "https://www.instagram.com/txropersconstruction/",
   /** Drop your real logo at public/logo.jpg — header, footer, and icons all use this path. */
   logo: "/logo.jpg",
   serviceArea:
