@@ -36,15 +36,13 @@ If this service was created from `render.yaml`, confirm the rewrite is actually 
 
 ## 2. Quote form
 
-The form posts to FormSubmit, which emails `sales@txropersconstruction.com`. No new account is required.
+The quote and review forms email `sales@txropersconstruction.com`. They first post to FlowForm, and if that host fails they try GForms. No new account is required.
 
-1. After the new site is live, submit the quote form once
-2. Open the **sales@** inbox and click FormSubmit’s activation link
-3. Submit the form again and confirm the message arrives
+`formsubmit.co`, the original delivery host, currently does not resolve in DNS, so the forms no longer post there.
 
-Until that activation click, the form will show an error and the office phone number. It will not show a fake success.
+If GForms is used and the sales@ inbox has not activated that form yet, open the activation email and click **Activate form**. FlowForm does not use that step.
 
-Spam protection on the form: a hidden field and a short delay check. FormSubmit also filters spam.
+Spam protection on the form: a hidden field and a short delay check.
 
 ## 2b. Customer review form
 
@@ -52,7 +50,7 @@ Customers can open the Reviews tab, or use this direct link:
 
 `https://txropersconstruction.com/review`
 
-The form uses the same FormSubmit delivery as the quote form, so the same one-time sales@ activation covers both. Answers go only to the office. Nothing is published automatically.
+The form uses the same delivery path as the quote form. Answers go only to the office. Nothing is published automatically.
 
 To add an approved review to the homepage later:
 

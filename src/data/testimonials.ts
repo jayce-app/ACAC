@@ -1,9 +1,10 @@
 export type Testimonial = {
   quote: string;
   firstName: string;
-  town: string;
+  town?: string;
   projectType?: string;
   photo?: string;
+  rating?: number;
   /** Only approved entries appear on the Testimonials page. */
   approved: boolean;
 };
@@ -29,7 +30,16 @@ export type Testimonial = {
  *   approved: true,
  * }
  */
-export const testimonials: Testimonial[] = [];
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      "TX Ropers Construction did what they said they would do ... fair price, on time, high quality and ... finished on time. TX Ropers Construction is our go to contractor at the ranch. We encourage everyone in Washington, Grimes and Austin Counties to use Jayce and his team!",
+    firstName: "Richard & Beth",
+    projectType: "Rockin RB Ranch equipment shed",
+    rating: 5,
+    approved: true,
+  },
+];
 
 export function approvedTestimonials(): Testimonial[] {
   return testimonials.filter((item) => item.approved && item.quote.trim() && item.firstName.trim());
