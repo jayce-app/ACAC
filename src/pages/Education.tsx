@@ -7,7 +7,25 @@ import {
 } from "../data/educationCalendar";
 import "./Education.css";
 
+function localTodayIso() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function isManualHub(event: EducationEvent) {
+  return event.source === "manual";
+}
+
+function isCurrentOrUpcoming(event: EducationEvent, today: string) {
+  if (isManualHub(event)) return true;
+  return (event.endDate ?? event.startDate) >= today;
+}
+
 function formatDateRange(event: EducationEvent) {
+  if (isManualHub(event)) return "Ongoing — see provider schedule";
   const start = new Date(`${event.startDate}T12:00:00`);
   const end = event.endDate ? new Date(`${event.endDate}T12:00:00`) : null;
   const opts: Intl.DateTimeFormatOptions = {
@@ -53,14 +71,18 @@ function EventCard({ event }: { event: EducationEvent }) {
     <article className="edu-event">
       <div className="edu-event-date">
         <span className="edu-event-month">
-          {new Date(`${event.startDate}T12:00:00`).toLocaleDateString("en-US", {
-            month: "short",
-          })}
+          {isManualHub(event)
+            ? "Hub"
+            : new Date(`${event.startDate}T12:00:00`).toLocaleDateString("en-US", {
+                month: "short",
+              })}
         </span>
         <span className="edu-event-day">
-          {new Date(`${event.startDate}T12:00:00`).getDate()}
+          {isManualHub(event)
+            ? "•"
+            : new Date(`${event.startDate}T12:00:00`).getDate()}
         </span>
-        {event.endDate && event.endDate !== event.startDate ? (
+        {event.endDate && event.endDate !== event.startDate && !isManualHub(event) ? (
           <span className="edu-event-range">multi-day</span>
         ) : null}
       </div>
@@ -86,9 +108,9 @@ function EventCard({ event }: { event: EducationEvent }) {
 }
 
 export function Education() {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localTodayIso();
   const sorted = [...educationEvents]
-    .filter((event) => (event.endDate ?? event.startDate) >= today)
+    .filter((event) => isCurrentOrUpcoming(event, today))
     .sort((a, b) => a.startDate.localeCompare(b.startDate));
 
   return (

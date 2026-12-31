@@ -34,11 +34,11 @@ export const educationEvents: EducationEvent[] = (() => {
     ...event,
     source: event.source ?? "manual",
   }));
-  const byId = new Map<string, EducationEvent>();
+  const byKey = new Map<string, EducationEvent>();
   for (const event of [...auto, ...curated]) {
-    byId.set(event.id, event);
+    byKey.set(`${event.id}|${event.location}|${event.url}`, event);
   }
-  return [...byId.values()].sort((a, b) => a.startDate.localeCompare(b.startDate));
+  return [...byKey.values()].sort((a, b) => a.startDate.localeCompare(b.startDate));
 })();
 
 export const educationResourceLinks = [

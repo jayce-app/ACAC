@@ -1,9 +1,8 @@
 name: Update education calendar
 
 on:
-  schedule:
-    # Mondays at 14:00 UTC
-    - cron: "0 14 * * 1"
+  # Schedule disabled: GitHub scheduled workflows only run on the default branch,
+  # and Actions minutes are reserved. Render rebuilds refresh the calendar instead.
   workflow_dispatch:
 
 permissions:
