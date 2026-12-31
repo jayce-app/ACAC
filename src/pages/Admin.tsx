@@ -28,33 +28,48 @@ export function Admin() {
   return (
     <div className="membership membership--member admin-page">
       <section className="member-hero">
-        <div className="member-hero__inner">
-          <p className="eyebrow">Admin console</p>
-          <h1>Association admin</h1>
-          <p>
-            Approve membership applications and moderate the anonymous member forum.
-          </p>
+        <div className="member-hero__inner member-hero__inner--lounge">
+          <div className="member-hero__copy">
+            <p className="eyebrow">Admin console</p>
+            <h1>Association admin</h1>
+            <p>
+              Approve membership applications and moderate the anonymous member forum.
+            </p>
+          </div>
+          <aside className="member-identity" aria-label="Signed-in administrator">
+            <p className="member-identity__label">Signed in</p>
+            <p className="member-identity__company">{member.company}</p>
+            <p className="member-identity__meta">{member.name}</p>
+            <span className="badge badge--admin">Board admin</span>
+          </aside>
         </div>
       </section>
 
       <section className="boards">
         <div className="boards__inner boards__inner--tools">
           <aside className="boards__nav" aria-label="Admin console">
+            <p className="boards__nav-label">Admin tools</p>
             <button
               type="button"
               className={panel === "applications" ? "boards__nav-btn is-active" : "boards__nav-btn"}
               onClick={() => setPanel("applications")}
             >
-              Approve applications
-              {pendingMembers.length > 0 ? ` (${pendingMembers.length})` : ""}
+              <span className="boards__nav-title">
+                Approve applications
+                {pendingMembers.length > 0 ? ` (${pendingMembers.length})` : ""}
+              </span>
+              <span className="boards__nav-hint">Vet and approve member applications</span>
             </button>
             <button
               type="button"
               className={panel === "forum" ? "boards__nav-btn is-active" : "boards__nav-btn"}
               onClick={() => setPanel("forum")}
             >
-              Anonymous forum
-              {pendingForumPosts.length > 0 ? ` (${pendingForumPosts.length})` : ""}
+              <span className="boards__nav-title">
+                Anonymous forum
+                {pendingForumPosts.length > 0 ? ` (${pendingForumPosts.length})` : ""}
+              </span>
+              <span className="boards__nav-hint">Moderate member notices</span>
             </button>
           </aside>
 
@@ -70,7 +85,11 @@ export function Admin() {
                 </header>
                 <ul className="post-list">
                   {pendingMembers.length === 0 ? (
-                    <li className="empty-note">No pending applications.</li>
+                    <li className="empty-state">
+                      <p className="empty-state__label">Applications</p>
+                      <h3>No pending applications</h3>
+                      <p>New member applications will appear here for review.</p>
+                    </li>
                   ) : (
                     pendingMembers.map((app) => (
                       <li key={app.email} className="post">
@@ -193,7 +212,11 @@ export function Admin() {
                 <h3 className="admin-subhead">Live forum posts</h3>
                 <ul className="post-list">
                   {liveForumPosts.length === 0 ? (
-                    <li className="empty-note">No live forum posts yet.</li>
+                    <li className="empty-state">
+                      <p className="empty-state__label">Forum</p>
+                      <h3>No live forum posts yet</h3>
+                      <p>Published anonymous notices will appear here.</p>
+                    </li>
                   ) : (
                     liveForumPosts.map((entry) => (
                       <li key={entry.id} className="post post--forum">

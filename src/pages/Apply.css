@@ -3,10 +3,34 @@
   max-width: 52rem;
 }
 
+.apply-form.auth-form {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.apply-block {
+  background: rgba(247, 244, 238, 0.9);
+  border: 1px solid rgba(42, 52, 68, 0.12);
+  border-top: 3px solid var(--brass);
+  padding: 1.3rem 1.3rem 1.4rem;
+}
+
+.apply-block__step {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin: 0 0 0.35rem;
+}
+
 .apply-section-title {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  margin: 1.25rem 0 0.5rem;
+  font-size: 1.28rem;
+  margin: 0 0 0.85rem;
 }
 
 .apply-section-note {
@@ -19,7 +43,7 @@
 .apply-form textarea {
   border: 1px solid rgba(42, 52, 68, 0.22);
   background: var(--white);
-  padding: 0.7rem 0.8rem;
+  padding: 0.75rem 0.85rem;
   border-radius: var(--radius);
   color: var(--ink);
   width: 100%;
@@ -42,7 +66,7 @@
   padding: 0.9rem 1rem 1rem;
   border: 1px solid rgba(42, 52, 68, 0.16);
   border-radius: var(--radius);
-  background: rgba(247, 244, 238, 0.55);
+  background: var(--white);
 }
 
 .apply-reference legend {
@@ -66,7 +90,7 @@
   padding: 0.75rem 1.1rem;
   border: 1px dashed rgba(42, 52, 68, 0.35);
   border-radius: var(--radius);
-  background: rgba(247, 244, 238, 0.7);
+  background: var(--white);
   font-weight: 700;
   cursor: pointer;
   color: var(--ink);
@@ -127,8 +151,9 @@
 }
 
 .apply-success {
-  background: rgba(247, 244, 238, 0.72);
+  background: rgba(247, 244, 238, 0.9);
   border: 1px solid rgba(42, 52, 68, 0.12);
+  border-top: 3px solid var(--brass);
   padding: 1.5rem;
 }
 
@@ -149,4 +174,23 @@
 .apply-page .attest-check a {
   color: var(--brass-deep);
   font-weight: 700;
+}
+
+.apply-page .form-alert {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 860px) {
+  .auth-panel__inner--apply {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .apply-block {
+    padding: 1.1rem;
+  }
+
+  .apply-photos__picker {
+    width: 100%;
+  }
 }

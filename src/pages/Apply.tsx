@@ -107,7 +107,8 @@ export function Apply() {
       return;
     }
 
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const payload: ApplicationInput = {
       name: String(data.get("name")).trim(),
       company: String(data.get("company")).trim(),
@@ -128,7 +129,7 @@ export function Apply() {
     if (result.ok) {
       setMessage(result.message);
       setSubmitted(true);
-      e.currentTarget.reset();
+      form.reset();
       setAgreeTerms(false);
       setReferences(Array.from({ length: REFERENCE_COUNT }, emptyReference));
       setWorkPhotos([]);
@@ -174,213 +175,225 @@ export function Apply() {
               )}
 
               <form className="auth-form apply-form" onSubmit={(e) => void onSubmit(e)}>
-                <h2 className="apply-section-title">Contact &amp; company</h2>
-                <div className="auth-form__grid">
+                <section className="apply-block">
+                  <p className="apply-block__step">Step 1 of 4</p>
+                  <h2 className="apply-section-title">Contact &amp; company</h2>
+                  <div className="auth-form__grid">
+                    <label>
+                      <span>Full name</span>
+                      <input name="name" required maxLength={120} autoComplete="name" />
+                    </label>
+                    <label>
+                      <span>Company name</span>
+                      <input name="company" required maxLength={160} autoComplete="organization" />
+                    </label>
+                    <label>
+                      <span>Primary trade / specialty</span>
+                      <input
+                        name="trade"
+                        required
+                        maxLength={120}
+                        placeholder="e.g. Electrical, Framing, Concrete"
+                      />
+                    </label>
+                    <label>
+                      <span>Phone</span>
+                      <input name="phone" type="tel" required maxLength={40} autoComplete="tel" />
+                    </label>
+                    <label>
+                      <span>Email</span>
+                      <input name="email" type="email" required autoComplete="email" />
+                    </label>
+                    <label>
+                      <span>Create password</span>
+                      <input
+                        name="password"
+                        type="password"
+                        required
+                        minLength={6}
+                        autoComplete="new-password"
+                      />
+                    </label>
+                  </div>
+                </section>
+
+                <section className="apply-block">
+                  <p className="apply-block__step">Step 2 of 4</p>
+                  <h2 className="apply-section-title">Business details</h2>
+                  <div className="auth-form__grid">
+                    <label>
+                      <span>Years in business</span>
+                      <input name="yearsInBusiness" required maxLength={40} placeholder="e.g. 8" />
+                    </label>
+                    <label>
+                      <span>Service area</span>
+                      <input
+                        name="serviceArea"
+                        required
+                        maxLength={160}
+                        placeholder="e.g. Sealy, Bellville, Wallis, Austin County"
+                      />
+                    </label>
+                    <label className="auth-form__full">
+                      <span>Website (optional)</span>
+                      <input name="website" type="url" maxLength={200} placeholder="https://" />
+                    </label>
+                    <label className="auth-form__full">
+                      <span>Insurance notes (optional)</span>
+                      <input
+                        name="insuranceNotes"
+                        maxLength={240}
+                        placeholder="Carrier / general liability notes"
+                      />
+                    </label>
+                    <label className="auth-form__full">
+                      <span>License / registration notes (optional)</span>
+                      <input
+                        name="licenseNotes"
+                        maxLength={240}
+                        placeholder="Trade licenses, city registrations, etc."
+                      />
+                    </label>
+                  </div>
+
                   <label>
-                    <span>Full name</span>
-                    <input name="name" required maxLength={120} autoComplete="name" />
-                  </label>
-                  <label>
-                    <span>Company name</span>
-                    <input name="company" required maxLength={160} autoComplete="organization" />
-                  </label>
-                  <label>
-                    <span>Primary trade / specialty</span>
-                    <input
-                      name="trade"
+                    <span>Tell us about your work and why you want to join</span>
+                    <textarea
+                      name="aboutWork"
                       required
-                      maxLength={120}
-                      placeholder="e.g. Electrical, Framing, Concrete"
+                      rows={5}
+                      maxLength={2000}
+                      placeholder="Specialties, typical projects, and how you support ethical practice in Austin County."
                     />
                   </label>
-                  <label>
-                    <span>Phone</span>
-                    <input name="phone" type="tel" required maxLength={40} autoComplete="tel" />
-                  </label>
-                  <label>
-                    <span>Email</span>
-                    <input name="email" type="email" required autoComplete="email" />
-                  </label>
-                  <label>
-                    <span>Create password</span>
-                    <input
-                      name="password"
-                      type="password"
-                      required
-                      minLength={6}
-                      autoComplete="new-password"
-                    />
-                  </label>
-                </div>
+                </section>
 
-                <h2 className="apply-section-title">Business details</h2>
-                <div className="auth-form__grid">
-                  <label>
-                    <span>Years in business</span>
-                    <input name="yearsInBusiness" required maxLength={40} placeholder="e.g. 8" />
-                  </label>
-                  <label>
-                    <span>Service area</span>
-                    <input
-                      name="serviceArea"
-                      required
-                      maxLength={160}
-                      placeholder="e.g. Sealy, Bellville, Wallis, Austin County"
-                    />
-                  </label>
-                  <label className="auth-form__full">
-                    <span>Website (optional)</span>
-                    <input name="website" type="url" maxLength={200} placeholder="https://" />
-                  </label>
-                  <label className="auth-form__full">
-                    <span>Insurance notes (optional)</span>
-                    <input
-                      name="insuranceNotes"
-                      maxLength={240}
-                      placeholder="Carrier / general liability notes"
-                    />
-                  </label>
-                  <label className="auth-form__full">
-                    <span>License / registration notes (optional)</span>
-                    <input
-                      name="licenseNotes"
-                      maxLength={240}
-                      placeholder="Trade licenses, city registrations, etc."
-                    />
-                  </label>
-                </div>
-
-                <label>
-                  <span>Tell us about your work and why you want to join</span>
-                  <textarea
-                    name="aboutWork"
-                    required
-                    rows={5}
-                    maxLength={2000}
-                    placeholder="Specialties, typical projects, and how you support ethical practice in Austin County."
-                  />
-                </label>
-
-                <h2 className="apply-section-title">Professional references</h2>
-                <p className="apply-section-note">
-                  List 5 references with contact information — customers, suppliers, or trade peers
-                  who can speak to your work.
-                </p>
-                <div className="apply-references">
-                  {references.map((ref, index) => (
-                    <fieldset key={index} className="apply-reference">
-                      <legend>Reference {index + 1}</legend>
-                      <div className="auth-form__grid">
-                        <label>
-                          <span>Full name</span>
-                          <input
-                            required
-                            maxLength={120}
-                            value={ref.name}
-                            onChange={(e) => updateReference(index, "name", e.target.value)}
-                            autoComplete="off"
-                          />
-                        </label>
-                        <label>
-                          <span>Company / relationship</span>
-                          <input
-                            required
-                            maxLength={160}
-                            value={ref.company}
-                            onChange={(e) => updateReference(index, "company", e.target.value)}
-                            placeholder="Company or how you know them"
-                            autoComplete="off"
-                          />
-                        </label>
-                        <label>
-                          <span>Phone</span>
-                          <input
-                            type="tel"
-                            required
-                            maxLength={40}
-                            value={ref.phone}
-                            onChange={(e) => updateReference(index, "phone", e.target.value)}
-                            autoComplete="off"
-                          />
-                        </label>
-                        <label>
-                          <span>Email</span>
-                          <input
-                            type="email"
-                            required
-                            maxLength={160}
-                            value={ref.email}
-                            onChange={(e) => updateReference(index, "email", e.target.value)}
-                            autoComplete="off"
-                          />
-                        </label>
-                      </div>
-                    </fieldset>
-                  ))}
-                </div>
-
-                <h2 className="apply-section-title">Photos of your work</h2>
-                <p className="apply-section-note">
-                  Upload at least 2 unique photos of completed work (up to {MAX_PHOTOS}). Photos are
-                  reviewed with your application and are not shown on the public directory.
-                </p>
-                <div className="apply-photos">
-                  <label className="apply-photos__picker">
-                    <span>{photoBusy ? "Processing photos…" : "Choose photos"}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      disabled={photoBusy || workPhotos.length >= MAX_PHOTOS}
-                      onChange={(e) => {
-                        void onPhotosSelected(e.target.files);
-                        e.target.value = "";
-                      }}
-                    />
-                  </label>
-                  <p className="apply-photos__count">
-                    {workPhotos.length} of {MIN_PHOTOS}+ selected
-                    {workPhotos.length < MIN_PHOTOS ? " (minimum not met yet)" : ""}
+                <section className="apply-block">
+                  <p className="apply-block__step">Step 3 of 4</p>
+                  <h2 className="apply-section-title">Professional references</h2>
+                  <p className="apply-section-note">
+                    List 5 references with contact information — customers, suppliers, or trade peers
+                    who can speak to your work.
                   </p>
-                  {workPhotos.length > 0 ? (
-                    <ul className="apply-photos__grid">
-                      {workPhotos.map((src, index) => (
-                        <li key={`${index}-${src.slice(-24)}`}>
-                          <img src={src} alt={`Work sample ${index + 1}`} />
-                          <button type="button" onClick={() => removePhoto(index)}>
-                            Remove
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
+                  <div className="apply-references">
+                    {references.map((ref, index) => (
+                      <fieldset key={index} className="apply-reference">
+                        <legend>Reference {index + 1}</legend>
+                        <div className="auth-form__grid">
+                          <label>
+                            <span>Full name</span>
+                            <input
+                              required
+                              maxLength={120}
+                              value={ref.name}
+                              onChange={(e) => updateReference(index, "name", e.target.value)}
+                              autoComplete="off"
+                            />
+                          </label>
+                          <label>
+                            <span>Company / relationship</span>
+                            <input
+                              required
+                              maxLength={160}
+                              value={ref.company}
+                              onChange={(e) => updateReference(index, "company", e.target.value)}
+                              placeholder="Company or how you know them"
+                              autoComplete="off"
+                            />
+                          </label>
+                          <label>
+                            <span>Phone</span>
+                            <input
+                              type="tel"
+                              required
+                              maxLength={40}
+                              value={ref.phone}
+                              onChange={(e) => updateReference(index, "phone", e.target.value)}
+                              autoComplete="off"
+                            />
+                          </label>
+                          <label>
+                            <span>Email</span>
+                            <input
+                              type="email"
+                              required
+                              maxLength={160}
+                              value={ref.email}
+                              onChange={(e) => updateReference(index, "email", e.target.value)}
+                              autoComplete="off"
+                            />
+                          </label>
+                        </div>
+                      </fieldset>
+                    ))}
+                  </div>
+                </section>
 
-                <label className="attest-check">
-                  <input
-                    type="checkbox"
-                    checked={agreeTerms}
-                    onChange={(e) => setAgreeTerms(e.target.checked)}
-                    required
-                  />
-                  <span>
-                    I confirm this information is accurate and I agree to the{" "}
-                    <Link to="/terms">Terms of Use</Link> and{" "}
-                    <Link to="/privacy">Privacy Policy</Link>.
-                  </span>
-                </label>
+                <section className="apply-block">
+                  <p className="apply-block__step">Step 4 of 4</p>
+                  <h2 className="apply-section-title">Photos of your work</h2>
+                  <p className="apply-section-note">
+                    Upload at least 2 unique photos of completed work (up to {MAX_PHOTOS}). Photos are
+                    reviewed with your application and are not shown on the public directory.
+                  </p>
+                  <div className="apply-photos">
+                    <label className="apply-photos__picker">
+                      <span>{photoBusy ? "Processing photos…" : "Choose photos"}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        disabled={photoBusy || workPhotos.length >= MAX_PHOTOS}
+                        onChange={(e) => {
+                          void onPhotosSelected(e.target.files);
+                          e.target.value = "";
+                        }}
+                      />
+                    </label>
+                    <p className="apply-photos__count">
+                      {workPhotos.length} of {MIN_PHOTOS}+ selected
+                      {workPhotos.length < MIN_PHOTOS ? " (minimum not met yet)" : ""}
+                    </p>
+                    {workPhotos.length > 0 ? (
+                      <ul className="apply-photos__grid">
+                        {workPhotos.map((src, index) => (
+                          <li key={`${index}-${src.slice(-24)}`}>
+                            <img src={src} alt={`Work sample ${index + 1}`} />
+                            <button type="button" onClick={() => removePhoto(index)}>
+                              Remove
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
 
-                <button
-                  type="submit"
-                  className="btn btn--primary"
-                  disabled={photoBusy}
-                >
-                  Submit member application
-                </button>
-                <p className="auth-note">
-                  Already applied or approved?{" "}
-                  <Link to="/membership">Go to member login</Link>.
-                </p>
+                  <label className="attest-check">
+                    <input
+                      type="checkbox"
+                      checked={agreeTerms}
+                      onChange={(e) => setAgreeTerms(e.target.checked)}
+                      required
+                    />
+                    <span>
+                      I confirm this information is accurate and I agree to the{" "}
+                      <Link to="/terms">Terms of Use</Link> and{" "}
+                      <Link to="/privacy">Privacy Policy</Link>.
+                    </span>
+                  </label>
+
+                  <button
+                    type="submit"
+                    className="btn btn--primary"
+                    disabled={photoBusy}
+                  >
+                    Submit member application
+                  </button>
+                  <p className="auth-note">
+                    Already applied or approved?{" "}
+                    <Link to="/membership">Go to member login</Link>.
+                  </p>
+                </section>
               </form>
             </>
           )}
