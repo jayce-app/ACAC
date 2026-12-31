@@ -12,6 +12,7 @@ import { Projects } from "./pages/Projects";
 import { Review } from "./pages/Review";
 import { SeoKeywords } from "./pages/SeoKeywords";
 import { Services } from "./pages/Services";
+import { Testimonials } from "./pages/Testimonials";
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/about" element={<About />} />
+          <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/copyright" element={<Copyright />} />
           <Route path="/privacy" element={<Privacy />} />

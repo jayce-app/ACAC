@@ -8,8 +8,9 @@ const links = [
   { to: "/services", label: "Services" },
   { to: "/projects", label: "Projects" },
   { to: "/about", label: "About" },
+  { to: "/testimonials", label: "Testimonials" },
   { to: "/contact", label: "Contact" },
-  { to: "/review", label: "Reviews" },
+  { to: "/review", label: "Leave a Review" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
