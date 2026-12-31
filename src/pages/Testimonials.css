@@ -3,7 +3,7 @@
 }
 
 .testimonials-wrap {
-  max-width: 46rem;
+  max-width: 52rem;
 }
 
 .testimonials-empty {
@@ -37,10 +37,25 @@
   gap: 1rem;
 }
 
+.testimonial-card.has-photo {
+  align-items: start;
+}
+
+.testimonial-card__photo-btn {
+  display: block;
+  width: min(100%, 13.5rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
 .testimonial-card__photo {
+  display: block;
   width: 100%;
-  max-height: 16rem;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: 0.7rem;
 }
 
 .testimonial-card blockquote {
@@ -75,4 +90,54 @@
 .testimonial-star.is-filled {
   fill: #c4a35a;
   stroke: #c4a35a;
+}
+
+.testimonial-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(5, 5, 5, 0.92);
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+}
+
+.testimonial-lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid rgba(230, 231, 232, 0.45);
+  color: var(--chrome);
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+
+.testimonial-lightbox__figure {
+  margin: 0;
+  max-width: min(900px, 100%);
+  max-height: 90vh;
+}
+
+.testimonial-lightbox__figure img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: 0.7rem;
+}
+
+@media (min-width: 720px) {
+  .testimonial-card.has-photo {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+
+  .testimonial-card__photo-btn {
+    width: 100%;
+  }
 }
