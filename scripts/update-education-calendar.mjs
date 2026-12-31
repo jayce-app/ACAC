@@ -7,7 +7,11 @@
  * - Texas DWC / TDI public outreach calendar (OSHA construction, CPR, etc.)
  * - TACCA continuing education upcoming events
  *
- * Usage: npm run update:education
+ * Usage:
+ *   npm run update:education
+ *   npm run update:education -- --soft   # never fail the process (used by prebuild)
+ *
+ * On fetch/parse failure or timeout, previous events for that source are kept.
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -19,8 +23,15 @@ const root = join(__dirname, "..");
 const outPath = join(root, "src/data/educationGenerated.json");
 const manualPath = join(root, "src/data/educationManual.json");
 
+const SOFT =
+  process.argv.includes("--soft") ||
+  process.env.EDUCATION_UPDATE_SOFT === "1" ||
+  process.env.RENDER === "true";
+
+const FETCH_TIMEOUT_MS = Number(process.env.EDUCATION_FETCH_TIMEOUT_MS) || 12_000;
+
 const UA =
-  "Mozilla/5.0 (compatible; ACAC-EducationCalendar/1.0; +https://jayce-app.github.io/ACAC/)";
+  "Mozilla/5.0 (compatible; ACAC-EducationCalendar/1.0; +https://austin-county-association-of-contractors.onrender.com/)";
 
 const MONTHS = {
   january: 1,
@@ -36,6 +47,33 @@ const MONTHS = {
   november: 11,
   december: 12,
 };
+
+const TACCA_CITIES = [
+  "College Station",
+  "Corpus Christi",
+  "Fort Worth",
+  "Midland/Odessa",
+  "Midland / Odessa",
+  "San Antonio",
+  "Wichita Falls",
+  "Abilene",
+  "Amarillo",
+  "Austin",
+  "Beaumont",
+  "Bryan",
+  "Dallas",
+  "El Paso",
+  "Grapevine",
+  "Houston",
+  "Hutto",
+  "Laredo",
+  "Lubbock",
+  "McAllen",
+  "Midland",
+  "Odessa",
+  "Tyler",
+  "Waco",
+];
 
 function decodeEntities(text) {
   return text
@@ -95,6 +133,7 @@ function slugify(text) {
 async function fetchText(url) {
   const res = await fetch(url, {
     headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml" },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`Fetch failed ${res.status} for ${url}`);
   return res.text();
@@ -137,6 +176,10 @@ function resolveUrl(href, base) {
   }
 }
 
+function isOnlineTitle(title) {
+  return /zoom|online|virtual|webinar/i.test(title);
+}
+
 function fetchDwcEvents(html, pageUrl) {
   const events = [];
   const liRe =
@@ -148,20 +191,23 @@ function fetchDwcEvents(html, pageUrl) {
     const rest = match[3];
     if (!isConstructionRelevant(title)) continue;
 
+    const online = isOnlineTitle(title);
     const locationMatch = rest.match(/-\s*([A-Za-z .'-]+)\s*<br/i);
-    const location = locationMatch
-      ? `${locationMatch[1].trim()}, TX`
-      : "Texas (see listing)";
+    const location = online
+      ? "Online (Texas)"
+      : locationMatch
+        ? `${locationMatch[1].trim()}, TX`
+        : "Texas (see listing)";
 
-    const dates = [...rest.matchAll(/<strong>([^<]+)<\/strong>/gi)].map((m) =>
-      parseMonthDayYear(m[1]),
-    ).filter(Boolean);
+    const dates = [...rest.matchAll(/<strong>([^<]+)<\/strong>/gi)]
+      .map((m) => parseMonthDayYear(m[1]))
+      .filter(Boolean);
 
     if (!dates.length) continue;
     const startDate = dates[0];
     const endDate = dates[1] && dates[1] !== dates[0] ? dates[1] : undefined;
     const url = resolveUrl(href, pageUrl);
-    const id = `dwc-${slugify(title)}-${startDate}`;
+    const id = `dwc-${slugify(title)}-${slugify(location)}-${startDate}`;
 
     events.push({
       id,
@@ -171,7 +217,7 @@ function fetchDwcEvents(html, pageUrl) {
       startDate,
       ...(endDate ? { endDate } : {}),
       location,
-      format: "In person",
+      format: online ? "Online" : "In person",
       cost: costFor(title),
       summary: `${title} offered through Texas DWC’s public safety training calendar. Confirm seats, language, and fees on the official listing before registering.`,
       url,
@@ -179,6 +225,18 @@ function fetchDwcEvents(html, pageUrl) {
     });
   }
   return events;
+}
+
+function locationFromTaccaTitle(title) {
+  if (/online/i.test(title)) return "Online (Texas)";
+  for (const city of TACCA_CITIES) {
+    const pattern = city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\ /g, "\\s+").replace(/\//g, "\\s*/\\s*");
+    if (new RegExp(`\\b${pattern}\\b`, "i").test(title)) {
+      const label = city.replace(/\s*\/\s*/, "/");
+      return `${label}, TX`;
+    }
+  }
+  return "Texas";
 }
 
 function fetchTaccaEvents(html) {
@@ -198,27 +256,21 @@ function fetchTaccaEvents(html) {
     // Skip prep-book bundles that duplicate class-only listings when both exist —
     // keep CE and license prep that are useful to contractors.
     const isCe = /continuing education|tdlr/i.test(title);
-    const isPrep = /license preparat|exam prep/i.test(title);
+    const isPrep = /license preparat|license prep|exam prep/i.test(title);
     if (!isCe && !isPrep) continue;
     if (/bundle/i.test(title) && /books/i.test(title)) continue;
 
     const dateChunk = stripTags(inner.split("<a")[0]);
-    const slashDates = [...dateChunk.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)].map(
-      (m) => parseSlashDate(m[1]),
-    ).filter(Boolean);
+    const slashDates = [...dateChunk.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)]
+      .map((m) => parseSlashDate(m[1]))
+      .filter(Boolean);
     if (!slashDates.length) continue;
 
     const startDate = slashDates[0];
     const endDate =
       slashDates[1] && slashDates[1] !== slashDates[0] ? slashDates[1] : undefined;
 
-    let location = "Texas";
-    const locMatch = title.match(
-      /^(Corpus Christi|San Antonio|Houston|Waco|Austin|Dallas|Fort Worth|Grapevine|El Paso|Lubbock|Amarillo|Tyler|Beaumont|McAllen|Laredo|Midland|Odessa|College Station|Bryan)\b/i,
-    );
-    if (locMatch) location = `${locMatch[1]}, TX`;
-    else if (/online/i.test(title)) location = "Online (Texas)";
-
+    const location = locationFromTaccaTitle(title);
     const url = resolveUrl(href, "https://www.tacca.org/");
     const id = `tacca-${blockId.toLowerCase()}-${startDate}`;
 
@@ -254,54 +306,82 @@ function dedupe(events) {
   return out;
 }
 
-function loadManual() {
+function loadJson(path, fallback) {
   try {
-    const raw = JSON.parse(readFileSync(manualPath, "utf8"));
-    return raw.map((event) => ({ ...event, source: "manual" }));
+    return JSON.parse(readFileSync(path, "utf8"));
   } catch {
-    return [];
+    return fallback;
+  }
+}
+
+function loadManual() {
+  const raw = loadJson(manualPath, []);
+  return Array.isArray(raw) ? raw.map((event) => ({ ...event, source: "manual" })) : [];
+}
+
+function previousEventsFor(previous, sourceId) {
+  const events = Array.isArray(previous?.events) ? previous.events : [];
+  return events.filter((event) => event.source === sourceId);
+}
+
+async function loadSource(id, url, parse) {
+  try {
+    const html = await fetchText(url);
+    const events = parse(html);
+    if (!events.length) {
+      throw new Error(`Parsed 0 events from ${url}`);
+    }
+    return { id, ok: true, events, error: null };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return { id, ok: false, events: [], error: `${id}: ${message}` };
   }
 }
 
 async function main() {
-  const sources = [];
+  const previous = loadJson(outPath, { events: [], sources: [], lastUpdated: "" });
   const errors = [];
 
-  let dwcEvents = [];
-  try {
-    const dwcUrl = "https://www.tdi.texas.gov/wc/events/index.html";
-    const html = await fetchText(dwcUrl);
-    dwcEvents = fetchDwcEvents(html, dwcUrl);
-    sources.push({ id: "tdi-dwc", ok: true, count: dwcEvents.length });
-  } catch (err) {
-    errors.push(`tdi-dwc: ${err instanceof Error ? err.message : String(err)}`);
-    sources.push({ id: "tdi-dwc", ok: false, count: 0 });
-  }
+  const [dwcResult, taccaResult] = await Promise.all([
+    loadSource("tdi-dwc", "https://www.tdi.texas.gov/wc/events/index.html", (html) =>
+      fetchDwcEvents(html, "https://www.tdi.texas.gov/wc/events/index.html"),
+    ),
+    loadSource("tacca", "https://www.tacca.org/page/CE", fetchTaccaEvents),
+  ]);
 
-  let taccaEvents = [];
-  try {
-    const taccaUrl = "https://www.tacca.org/page/CE";
-    const html = await fetchText(taccaUrl);
-    taccaEvents = fetchTaccaEvents(html);
-    sources.push({ id: "tacca", ok: true, count: taccaEvents.length });
-  } catch (err) {
-    errors.push(`tacca: ${err instanceof Error ? err.message : String(err)}`);
-    sources.push({ id: "tacca", ok: false, count: 0 });
+  const sources = [];
+  const collected = [];
+
+  for (const result of [dwcResult, taccaResult]) {
+    if (result.ok) {
+      collected.push(...result.events);
+      sources.push({ id: result.id, ok: true, count: result.events.length });
+    } else {
+      const fallback = previousEventsFor(previous, result.id);
+      collected.push(...fallback);
+      sources.push({
+        id: result.id,
+        ok: false,
+        count: fallback.length,
+        fallback: true,
+      });
+      if (result.error) errors.push(result.error);
+    }
   }
 
   const manual = loadManual();
-  const generated = dedupe([...dwcEvents, ...taccaEvents]).sort((a, b) =>
-    a.startDate.localeCompare(b.startDate),
-  );
+  const generated = dedupe(collected).sort((a, b) => a.startDate.localeCompare(b.startDate));
 
-  if (generated.length === 0 && errors.length) {
-    console.error("Education calendar update failed; no generated events.");
-    for (const e of errors) console.error(` - ${e}`);
-    process.exit(1);
+  if (generated.length === 0 && Array.isArray(previous.events) && previous.events.length) {
+    console.warn("Education calendar update produced no events; keeping committed JSON.");
+    for (const e of errors) console.warn(` - ${e}`);
+    if (!SOFT) process.exitCode = 1;
+    return;
   }
 
+  const anyFresh = dwcResult.ok || taccaResult.ok;
   const payload = {
-    lastUpdated: new Date().toISOString(),
+    lastUpdated: anyFresh ? new Date().toISOString() : previous.lastUpdated || new Date().toISOString(),
     sources,
     events: generated,
     manualCount: manual.length,
@@ -312,11 +392,17 @@ async function main() {
     `Wrote ${generated.length} generated events (+ ${manual.length} manual) to ${outPath}`,
   );
   for (const s of sources) {
-    console.log(`  ${s.id}: ${s.ok ? "ok" : "FAIL"} (${s.count})`);
+    const status = s.ok ? "ok" : s.fallback ? "FALLBACK" : "FAIL";
+    console.log(`  ${s.id}: ${status} (${s.count})`);
   }
   if (errors.length) {
     for (const e of errors) console.warn(`  warn: ${e}`);
   }
 }
 
-await main();
+try {
+  await main();
+} catch (err) {
+  console.error("Education calendar update failed:", err instanceof Error ? err.message : err);
+  if (!SOFT) process.exitCode = 1;
+}
