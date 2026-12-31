@@ -2,6 +2,27 @@ import { Link } from "react-router-dom";
 import { approvedTestimonials } from "../data/testimonials";
 import "./Testimonials.css";
 
+function StarRating({ rating }: { rating: number }) {
+  const filled = Math.max(0, Math.min(5, Math.round(rating)));
+  return (
+    <p className="testimonial-card__rating" aria-label={`Rated ${filled} out of 5`}>
+      {Array.from({ length: 5 }, (_, index) => {
+        const isFilled = index < filled;
+        return (
+          <svg
+            key={index}
+            className={isFilled ? "testimonial-star is-filled" : "testimonial-star"}
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M12 2.6 14.7 8.4l6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 19.7l1.4-6.3L2.9 9.1l6.4-.7L12 2.6Z" />
+          </svg>
+        );
+      })}
+    </p>
+  );
+}
+
 export function Testimonials() {
   const items = approvedTestimonials();
 
@@ -37,9 +58,7 @@ export function Testimonials() {
                     />
                   ) : null}
                   <blockquote>
-                    {item.rating ? (
-                      <p className="testimonial-card__rating">{item.rating} of 5</p>
-                    ) : null}
+                    {item.rating ? <StarRating rating={item.rating} /> : null}
                     <p>{item.quote}</p>
                     <footer>
                       {item.firstName}
