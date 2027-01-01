@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
+import { FollowProjects } from "../components/SocialLinks";
 import { mergeProjectMedia, type ProjectMedia } from "../data/projects";
 import { loadRemoteProjectPhotos, photoAlt, thumbForSrc } from "../lib/projectPhotos";
 import "./Projects.css";
@@ -205,6 +206,8 @@ export function Projects() {
               Request a quote
             </Link>
           </div>
+
+          <FollowProjects />
         </div>
       </section>
 

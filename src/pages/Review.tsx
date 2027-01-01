@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { SocialLinks } from "../components/SocialLinks";
 import { company } from "../data/content";
 import {
   GOOGLE_REVIEW_URL,
@@ -88,6 +89,10 @@ export function Review() {
               >
                 Leave a Google review
               </a>
+              <p className="review-follow">
+                Thanks! Follow us on Facebook and Instagram to see your project and others like it.
+              </p>
+              <SocialLinks />
             </div>
           ) : (
             <form className="review-form" onSubmit={(event) => void handleSubmit(event)}>

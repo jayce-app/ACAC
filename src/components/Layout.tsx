@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { BrandLogo } from "./BrandLogo";
+import { SocialLinks } from "./SocialLinks";
 import { company } from "../data/content";
 import "./Layout.css";
 
@@ -59,20 +60,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <a href={company.emailHref}>{company.email}</a>
               <br />
               {company.hours}
-              <br />
-              <a href={company.facebook} target="_blank" rel="noreferrer">
-                Facebook
-              </a>
-              {" · "}
-              <a
-                href={company.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="TX Ropers Construction on Instagram"
-              >
-                Instagram
-              </a>
             </p>
+            <div className="site-footer__social">
+              <SocialLinks tone="dark" />
+            </div>
           </div>
           <div className="site-footer__links">
             <NavLink to="/services">Services</NavLink>

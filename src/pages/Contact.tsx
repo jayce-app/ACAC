@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { FollowProjects } from "../components/SocialLinks";
 import { company } from "../data/content";
 import { sendQuoteRequest } from "../lib/quoteForm";
 import "./Contact.css";
@@ -149,6 +150,9 @@ export function Contact() {
               </form>
             )}
           </div>
+        </div>
+        <div className="band__inner reveal">
+          <FollowProjects />
         </div>
       </section>
     </div>
